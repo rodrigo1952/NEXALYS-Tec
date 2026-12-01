@@ -1,0 +1,35 @@
+{% comment %}
+Campanita de Novedades (dic 2026), en la cabecera de la página y de la consola (_menu_usuario.html).
+Al abrirla se marcan como leídas (js/novedades.js). Las pestañas filtran sin recargar.
+{% endcomment %}
+<li class="nav-item dropdown">
+  <button type="button" class="campana-cabecera" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
+          data-campanita aria-label="Novedades{% if novedades_sin_leer %} ({{ novedades_sin_leer }} sin leer){% endif %}">
+    <i class="bi bi-bell" aria-hidden="true"></i>{% if novedades_sin_leer %}<span class="campana-cabecera__contador" aria-hidden="true" data-contador-novedades>{{ novedades_sin_leer }}</span>{% endif %}
+  </button>
+  <div class="dropdown-menu dropdown-menu-end bandeja">
+    <div class="bandeja__cabecera">
+      <span class="bandeja__titulo">Novedades</span>
+      <form method="post" action="{% url 'novedades:marcar_leidas' %}" data-marcar-leidas>
+        {% csrf_token %}<input type="hidden" name="siguiente" value="{{ request.get_full_path }}">
+        <button type="submit" class="bandeja__marcar"><i class="bi bi-check2-all" aria-hidden="true"></i> Marcar todo como leído</button>
+      </form>
+    </div>
+    {% if novedades_recientes and es_tienda or novedades_recientes and es_cliente %}
+      <div class="bandeja__pestanas" role="group" aria-label="Filtrar">
+        <button type="button" class="bandeja__pestana activa" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="bandeja__pestana" data-filtro="pagina" aria-pressed="false">De la página</button>
+        <button type="button" class="bandeja__pestana" data-filtro="mio" aria-pressed="false">{% if es_tienda %}De mi tienda{% else %}Para mí{% endif %}</button>
+      </div>
+    {% endif %}
+    {% if novedades_recientes %}
+      <ul class="bandeja__lista">
+        {% for i in novedades_recientes %}{% include "novedades/_item.html" with siguiente=request.get_full_path %}{% endfor %}
+        <li class="bandeja__vacia d-none" data-sin-resultados>No hay avisos en esta pestaña.</li>
+      </ul>
+    {% else %}
+      <p class="bandeja__vacia">No tienes avisos. Aquí verás los cambios de NEXALYS Tec{% if es_tienda %} y los avisos de tu tienda{% elif es_cliente %} y los de tus favoritos{% endif %}.</p>
+    {% endif %}
+    <a class="bandeja__ver-todas" href="{% url 'novedades:lista' %}">Ver todas las novedades</a>
+  </div>
+</li>

@@ -1,4 +1,4 @@
-{% load static inventario_tags %}<!DOCTYPE html>
+{% load static inventario_tags novedades_tags %}<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -72,8 +72,8 @@
     </ul>
 
     {# Celular: ☰ a la izquierda (abre el menú lateral, _menu_movil.html) y la cuenta a la derecha. #}
-    <button class="navbar-toggler order-first" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-movil" aria-controls="menu-movil" aria-label="Abrir menú">
-      <span class="navbar-toggler-icon"></span>
+    <button class="navbar-toggler order-first" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-movil" aria-controls="menu-movil" aria-label="Abrir menú{% if novedades_sin_leer %} ({{ novedades_sin_leer }} novedades sin leer){% endif %}">
+      <span class="navbar-toggler-icon"></span>{% if novedades_sin_leer %}<span class="punto-novedades" aria-hidden="true" data-punto-novedades></span>{% endif %}
     </button>
     {% if es_cliente %}
       <a class="corazon-cabecera corazon-cabecera--movil d-lg-none" href="{% url 'favoritos:lista' %}" aria-label="Mis favoritos ({{ ids_favoritos|length }})"><i class="bi bi-heart-fill" aria-hidden="true"></i>{% if ids_favoritos %}<span class="corazon-cabecera__contador" aria-hidden="true">{{ ids_favoritos|length }}</span>{% endif %}</a>
@@ -92,22 +92,22 @@
           <a class="nav-link{% if not ns and vista == 'inicio' %} active" aria-current="page{% endif %}" href="{% url 'inicio' %}"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link{% if ns == 'catalogo' and vista == 'catalogo' or ns == 'catalogo' and vista == 'detalle' %} active" aria-current="page{% endif %}" href="{% url 'catalogo:catalogo' %}"><i class="bi bi-grid" aria-hidden="true"></i> Catálogo</a>
+          <a class="nav-link{% if ns == 'catalogo' and vista == 'catalogo' or ns == 'catalogo' and vista == 'detalle' %} active" aria-current="page{% endif %}" href="{% url 'catalogo:catalogo' %}"><i class="bi bi-grid" aria-hidden="true"></i> Catálogo{% chip_nuevo "catalogo" %}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link{% if ns == 'tiendas' and vista == 'cercanas' %} active" aria-current="page{% endif %}" href="{% url 'tiendas:cercanas' %}"><i class="bi bi-geo-alt" aria-hidden="true"></i> Tiendas cercanas</a>
+          <a class="nav-link{% if ns == 'tiendas' and vista == 'cercanas' %} active" aria-current="page{% endif %}" href="{% url 'tiendas:cercanas' %}"><i class="bi bi-geo-alt" aria-hidden="true"></i> Tiendas cercanas{% chip_nuevo "cercanas" %}</a>
         </li>
         {% if es_tienda or es_cliente or es_admin %}
           <li class="menu-secciones__separador" aria-hidden="true"></li>
         {% endif %}
         {% if es_tienda %}
           <li class="nav-item">
-            <a class="nav-link nav-link--propio{% if ns == 'catalogo' and vista in 'mis_productos crear editar eliminar' or ns == 'inventario' %} active" aria-current="page{% endif %}" href="{% url 'catalogo:mis_productos' %}"><i class="bi bi-box-seam" aria-hidden="true"></i> Mis productos{% alertas_inventario tienda_actual as num_alertas %}{% if num_alertas %} <span class="badge rounded-pill insignia-alerta" title="Productos agotados o con stock bajo">{{ num_alertas }}<span class="visually-hidden"> alertas de stock</span></span>{% endif %}</a>
+            <a class="nav-link nav-link--propio{% if ns == 'catalogo' and vista in 'mis_productos crear editar eliminar' or ns == 'inventario' %} active" aria-current="page{% endif %}" href="{% url 'catalogo:mis_productos' %}"><i class="bi bi-box-seam" aria-hidden="true"></i> Mis productos{% chip_nuevo "mis_productos" %}{% alertas_inventario tienda_actual as num_alertas %}{% if num_alertas %} <span class="badge rounded-pill insignia-alerta" title="Productos agotados o con stock bajo">{{ num_alertas }}<span class="visually-hidden"> alertas de stock</span></span>{% endif %}</a>
           </li>
         {% endif %}
         {% if es_cliente %}
           <li class="nav-item">
-            <a class="nav-link nav-link--propio{% if ns == 'favoritos' %} active" aria-current="page{% endif %}" href="{% url 'favoritos:lista' %}"><i class="bi bi-heart" aria-hidden="true"></i> Mis favoritos
+            <a class="nav-link nav-link--propio{% if ns == 'favoritos' %} active" aria-current="page{% endif %}" href="{% url 'favoritos:lista' %}"><i class="bi bi-heart" aria-hidden="true"></i> Mis favoritos{% chip_nuevo "favoritos" %}
               {% if avisos_favoritos %}<span class="badge rounded-pill text-bg-danger" title="Favoritos con novedades">{{ avisos_favoritos }}</span>{% endif %}
             </a>
           </li>
@@ -236,6 +236,10 @@
 </div>
 {% endif %}
 
+{# Novedades (dic 2026): ventanita «¿Qué hay de nuevo?» y el aviso «Deshacer» al quitar algo de la bandeja. #}
+{% include "novedades/_ventanita.html" %}
+{% include "novedades/_deshacer.html" %}
+
 <div class="modal fade visor" id="modal-imagen" tabindex="-1" aria-label="Imagen ampliada" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-xl">
     <div class="modal-content visor__contenido">
@@ -272,6 +276,7 @@
 <script src="{% static 'js/visor.js' %}"></script>
 <script src="{% static 'js/whatsapp.js' %}"></script>
 <script src="{% static 'js/compartir.js' %}"></script>
+{% if user.is_authenticated %}<script src="{% static 'js/novedades.js' %}"></script>{% endif %}
 <script {% csp_nonce_attr %}>
   // Botones «Imprimir» (data-imprimir) y listas que filtran al cambiar (data-enviar-al-cambiar).
   // Van aquí y no como atributo «on…» en el HTML, porque la cabecera CSP bloquea ese tipo de código.

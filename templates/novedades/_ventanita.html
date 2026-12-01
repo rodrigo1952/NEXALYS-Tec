@@ -1,0 +1,22 @@
+{% comment %}
+Ventanita «¿Qué hay de nuevo?» (dic 2026): sale UNA sola vez por persona, solo para novedades destacadas
+(se anota al mostrarla: bandeja.ventanita_para). js/novedades.js la abre al cargar la página.
+{% endcomment %}
+{% if novedad_ventanita %}
+<div class="modal fade" id="modal-novedad" tabindex="-1" aria-labelledby="titulo-modal-novedad" aria-hidden="true" data-abrir-al-cargar>
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content modal-marca">
+      <div class="modal-body text-center p-4">
+        <div class="modal-marca__icono modal-marca__icono--novedad" aria-hidden="true"><i class="bi bi-stars"></i></div>
+        <p class="ventanita-novedad__antetitulo">¿Qué hay de nuevo?</p>
+        <h2 class="h5 fw-bold" id="titulo-modal-novedad">{{ novedad_ventanita.titulo }}</h2>
+        <p class="small text-muted mb-4">{{ novedad_ventanita.texto }}</p>
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" href="{% url 'novedades:ir' 'n' novedad_ventanita.pk %}">{% if novedad_ventanita.boton %}{{ novedad_ventanita.boton }}{% else %}Ver Novedades{% endif %}</a>
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

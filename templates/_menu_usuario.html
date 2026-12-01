@@ -1,10 +1,11 @@
-{% load formato %}
+{% load formato novedades_tags %}
 {% comment %}
 Menú de la cuenta (o el círculo para iniciar sesión). Va en la fila de arriba en computadora
 (base.html) y en la cabecera de la consola; en el celular se usa el menú lateral (_menu_movil.html).
 Al tocar el nombre se abre un menú con: Mi tienda (solo tiendas: lleva a su página
 pública si está activa; si no, a «Datos de mi tienda»), Mi código QR (solo tiendas activas), Mi cuenta,
 Ayuda y soporte, Privacidad y términos y Cerrar sesión (pide confirmación).
+Dic 2026: campanita de Novedades (novedades/_campanita.html) y chip «Nuevo» ({% chip_nuevo %}) en las entradas.
 {% endcomment %}
 {% if user.is_authenticated %}
   {% if es_cliente %}
@@ -13,6 +14,7 @@ Ayuda y soporte, Privacidad y términos y Cerrar sesión (pide confirmación).
     <a class="corazon-cabecera" href="{% url 'favoritos:lista' %}" aria-label="Mis favoritos ({{ ids_favoritos|length }})"><i class="bi bi-heart-fill" aria-hidden="true"></i>{% if ids_favoritos %}<span class="corazon-cabecera__contador" aria-hidden="true">{{ ids_favoritos|length }}</span>{% endif %}</a>
   </li>
   {% endif %}
+  {% include "novedades/_campanita.html" %}
   <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle{% if ns == 'tiendas' and vista in 'panel editar qr' or not ns and vista in 'mi_cuenta editar_datos eliminar_cuenta password_change ayuda privacidad' %} active{% endif %}"
        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menú de la cuenta de {{ user.username }}">{% include "_avatar.html" %}<span class="menu-usuario__nombre">{{ user.username }}</span></a>
@@ -32,17 +34,18 @@ Ayuda y soporte, Privacidad y términos y Cerrar sesión (pide confirmación).
       <li><hr class="dropdown-divider"></li>
       {% if tienda_actual %}
         {% if tienda_actual.estado == "activa" %}
-          <li><a class="dropdown-item" href="{% url 'tiendas:perfil' tienda_actual.pk %}"><i class="bi bi-shop" aria-hidden="true"></i> Mi tienda</a></li>
-          <li><a class="dropdown-item" href="{% url 'tiendas:qr' %}"><i class="bi bi-qr-code" aria-hidden="true"></i> Mi código QR</a></li>
+          <li><a class="dropdown-item" href="{% url 'tiendas:perfil' tienda_actual.pk %}"><i class="bi bi-shop" aria-hidden="true"></i> Mi tienda{% chip_nuevo "datos_tienda" %}</a></li>
+          <li><a class="dropdown-item" href="{% url 'tiendas:qr' %}"><i class="bi bi-qr-code" aria-hidden="true"></i> Mi código QR{% chip_nuevo "qr" %}</a></li>
         {% else %}
-          <li><a class="dropdown-item" href="{% url 'tiendas:panel' %}"><i class="bi bi-shop" aria-hidden="true"></i> Mi tienda</a></li>
+          <li><a class="dropdown-item" href="{% url 'tiendas:panel' %}"><i class="bi bi-shop" aria-hidden="true"></i> Mi tienda{% chip_nuevo "datos_tienda" %}</a></li>
         {% endif %}
       {% endif %}
       {% if es_admin %}
         <li><a class="dropdown-item" href="{% url 'panel_admin' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Consola de administración</a></li>
       {% endif %}
-      <li><a class="dropdown-item" href="{% url 'mi_cuenta' %}"><i class="bi bi-gear" aria-hidden="true"></i> Mi cuenta</a></li>
-      <li><a class="dropdown-item" href="{% url 'ayuda' %}"><i class="bi bi-question-circle" aria-hidden="true"></i> Ayuda y soporte</a></li>
+      <li><a class="dropdown-item" href="{% url 'mi_cuenta' %}"><i class="bi bi-gear" aria-hidden="true"></i> Mi cuenta{% chip_nuevo "mi_cuenta" %}</a></li>
+      <li><a class="dropdown-item" href="{% url 'novedades:lista' %}"><i class="bi bi-bell" aria-hidden="true"></i> Novedades{% if novedades_sin_leer %} <span class="badge rounded-pill insignia-novedades" data-contador-novedades>{{ novedades_sin_leer }}</span>{% endif %}</a></li>
+      <li><a class="dropdown-item" href="{% url 'ayuda' %}"><i class="bi bi-question-circle" aria-hidden="true"></i> Ayuda y soporte{% chip_nuevo "ayuda" %}</a></li>
       <li><a class="dropdown-item" href="{% url 'privacidad' %}"><i class="bi bi-shield-lock" aria-hidden="true"></i> Privacidad y términos</a></li>
       <li><hr class="dropdown-divider"></li>
       <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#modal-cerrar-sesion"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión</button></li>

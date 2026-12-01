@@ -1,0 +1,21 @@
+{% extends "administracion/_consola.html" %}
+{% block titulo %}Eliminar novedad | Administración | NEXALYS Tec{% endblock %}
+{% block consola %}
+<div class="row justify-content-center">
+  <div class="col-xl-8">
+    <a href="{% url 'novedades:consola_lista' %}" class="btn-volver"><span class="flecha" aria-hidden="true">&larr;</span>Volver</a>
+    <section class="panel-consola panel-consola--danger mt-2">
+      <h1 class="h4">¿Eliminar definitivamente «{{ novedad.titulo }}»?</h1>
+      <p>Se borra de la base de datos junto con quién la leyó. <strong>No se puede deshacer</strong> y quedará anotado en el Historial.</p>
+      <p class="small text-muted">Si solo quieres que deje de verse, usa <strong>«Retirar»</strong>: desaparece de todas las bandejas pero se conserva, y la puedes volver a publicar.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <form method="post">{% csrf_token %}<button type="submit" class="btn btn-danger">Sí, eliminar definitivamente</button></form>
+        {% if not novedad.retirada %}
+          <form method="post" action="{% url 'novedades:consola_retirar' novedad.pk %}">{% csrf_token %}<button type="submit" class="btn btn-outline-secondary">Mejor retirarla</button></form>
+        {% endif %}
+        <a href="{% url 'novedades:consola_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

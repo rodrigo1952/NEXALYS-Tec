@@ -1,0 +1,110 @@
+{% extends "administracion/_consola.html" %}
+{% load static %}
+{% block titulo %}{% if novedad %}Editar novedad{% else %}Publicar novedad{% endif %} | Administración | NEXALYS Tec{% endblock %}
+{% block consola %}
+{% comment %}
+Publicar o editar una novedad (dic 2026). «Lleva a…» es una lista fija (novedades/destinos.py): el botón
+se arma solo y solo lo ve quien puede entrar a esa sección. A la derecha, vista previa en vivo (js/novedad_form.js).
+{% endcomment %}
+<a href="{% url 'novedades:consola_lista' %}" class="btn-volver"><span class="flecha" aria-hidden="true">&larr;</span>Volver</a>
+<div class="row g-4 mt-1">
+  <div class="col-xl-7">
+    <section class="panel-consola">
+      <h1 class="h4 mb-3">{% if novedad %}Editar novedad{% else %}Publicar novedad{% endif %}</h1>
+      <form method="post" novalidate data-form-novedad>
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.titulo.id_for_label }}">Título <span class="text-danger">*</span></label>
+          {{ form.titulo }}
+          <div class="d-flex justify-content-between"><span>{% for e in form.titulo.errors %}<span class="text-danger small">{{ e }}</span>{% endfor %}</span><span class="form-text" data-contador-de="titulo"></span></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.texto.id_for_label }}">Explicación corta <span class="text-danger">*</span></label>
+          {{ form.texto }}
+          <div class="d-flex justify-content-between"><span>{% for e in form.texto.errors %}<span class="text-danger small">{{ e }}</span>{% endfor %}</span><span class="form-text" data-contador-de="texto"></span></div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <fieldset class="col-md-6">
+            <legend class="form-label fs-6">¿A quién?</legend>
+            <div class="segmentado">
+              {% for r in form.publico %}{{ r.tag }}<label class="segmentado__opcion" for="{{ r.id_for_label }}">{{ r.choice_label }}</label>{% endfor %}
+            </div>
+          </fieldset>
+          <fieldset class="col-md-6">
+            <legend class="form-label fs-6">Tipo</legend>
+            <div class="segmentado segmentado--tipos">
+              {% for r in form.tipo %}{{ r.tag }}<label class="segmentado__opcion" for="{{ r.id_for_label }}"><span class="tipo tipo--{{ r.data.value }}">{{ r.choice_label }}</span></label>{% endfor %}
+            </div>
+            <div class="form-text">«Próximo cambio»: avisa antes. «Retirado»: algo se quitó (elige qué usar en su lugar).</div>
+          </fieldset>
+        </div>
+
+        <div class="row g-3 mb-1">
+          <div class="col-md-6">
+            <label class="form-label" for="id_destino">Lleva a…</label>
+            <select name="destino" id="id_destino" class="form-select{% if form.destino.errors %} is-invalid{% endif %}">
+              <option value="" data-menu="">— Ninguna (sin botón) —</option>
+              {% for titulo, opciones in grupos_destino %}
+                <optgroup label="{{ titulo }}">
+                  {% for clave, d in opciones %}<option value="{{ clave }}" data-menu="{{ d.nombre }}"{% if form.destino.value == clave %} selected{% endif %}>{{ d.nombre }}</option>{% endfor %}
+                </optgroup>
+              {% endfor %}
+            </select>
+            {% for e in form.destino.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+            <div class="form-text">Solo ve el botón quien puede entrar a esa sección.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="{{ form.texto_boton.id_for_label }}">Texto del botón</label>
+            {{ form.texto_boton }}
+            <div class="form-text">Si lo dejas vacío, se pone el que ves en gris.</div>
+          </div>
+        </div>
+
+        <div class="form-check form-switch mt-3">
+          {{ form.chip_nuevo }}
+          <label class="form-check-label" for="{{ form.chip_nuevo.id_for_label }}">Mostrar el chip <span class="chip-nuevo"><i class="bi bi-stars" aria-hidden="true"></i> Nuevo</span> en esa sección del menú</label>
+          <div class="form-text">Se quita solo cuando la persona entra a la sección, o a los 14 días. Como máximo 2 activos a la vez.</div>
+          {% for e in form.chip_nuevo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="form-check form-switch mt-2">
+          {{ form.destacada }}
+          <label class="form-check-label" for="{{ form.destacada.id_for_label }}">Destacada: mostrar la ventanita «¿Qué hay de nuevo?» una vez</label>
+          <div class="form-text">Solo para cambios grandes: sale al entrar a la página, una sola vez por persona.</div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-send" aria-hidden="true"></i> {% if novedad %}Guardar cambios{% else %}Publicar{% endif %}</button>
+          <a href="{% url 'novedades:consola_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="col-xl-5">
+    <section class="panel-consola" data-vista-novedad>
+      <h2 class="h6 text-uppercase text-muted mb-1">Vista previa</h2>
+      <p class="small text-muted mb-3">Así lo verán <strong data-v-publico>todos</strong> en su campanita:</p>
+      <ul class="bandeja bandeja--pagina bandeja__lista mb-0">
+        <li class="aviso sin-leer">
+          <div class="aviso__icono aviso__icono--pagina" aria-hidden="true"><i class="bi bi-stars" data-v-icono></i></div>
+          <div class="aviso__cuerpo">
+            <p class="aviso__titulo"><span class="tipo tipo--nuevo" data-v-tipo>Nuevo</span> <span data-v-titulo></span></p>
+            <p class="aviso__texto" data-v-texto></p>
+            <p class="aviso__pie">Ahora<span data-v-separador> · </span><a href="#" data-v-boton tabindex="-1"></a></p>
+          </div>
+        </li>
+      </ul>
+      <div class="mt-3 d-none" data-v-chip>
+        <p class="small text-muted mb-1">Y en su menú:</p>
+        <span class="menu-muestra"><span data-v-chip-nombre></span> <span class="chip-nuevo"><i class="bi bi-stars" aria-hidden="true"></i> Nuevo</span></span>
+      </div>
+      <p class="small text-muted mt-3 mb-0 d-none" data-v-ventanita><i class="bi bi-window-stack" aria-hidden="true"></i> Además saldrá una vez en la ventanita «¿Qué hay de nuevo?».</p>
+    </section>
+  </div>
+</div>
+{{ botones_por_defecto|json_script:"botones-por-defecto" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/novedad_form.js' %}"></script>{% endblock %}

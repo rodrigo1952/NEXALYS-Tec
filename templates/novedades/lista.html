@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Novedades | NEXALYS Tec{% endblock %}
+{% block contenido %}
+{% comment %}
+Bandeja completa (dic 2026): novedades de la página + avisos personales. Al abrirla se marcan como
+leídas (después de mostrarlas, así se ve cuáles eran nuevas). «Vaciar bandeja» y la × tienen «Deshacer».
+{% endcomment %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-1">Novedades</h1>
+    <p class="text-muted small mb-3">Cambios en NEXALYS Tec{% if es_tienda %} y avisos de tu tienda{% elif es_cliente %} y avisos de tus favoritos{% endif %}.</p>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <nav class="d-flex flex-wrap gap-2" aria-label="Filtrar novedades">
+        {% for clave, nombre in filtros.items %}
+          {% if clave != "mias" or es_tienda or es_cliente %}
+            <a href="{% if clave %}?ver={{ clave }}{% else %}{% url 'novedades:lista' %}{% endif %}" class="bandeja__pestana{% if filtro == clave %} activa" aria-current="page{% endif %}">{% if clave == "mias" and es_tienda %}De mi tienda{% else %}{{ nombre }}{% endif %}{% if clave == "no_leidas" and novedades_sin_leer %} {{ novedades_sin_leer }}{% endif %}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+      {% if not bandeja_vacia %}
+        <div class="d-flex gap-3">
+          <form method="post" action="{% url 'novedades:marcar_leidas' %}">{% csrf_token %}<button type="submit" class="bandeja__marcar"><i class="bi bi-check2-all" aria-hidden="true"></i> Marcar todo como leído</button></form>
+          <form method="post" action="{% url 'novedades:vaciar' %}">{% csrf_token %}<button type="submit" class="bandeja__marcar bandeja__marcar--vaciar"><i class="bi bi-trash3" aria-hidden="true"></i> Vaciar bandeja</button></form>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if elementos %}
+      <ul class="bandeja bandeja--pagina bandeja__lista">
+        {% for i in elementos %}{% include "novedades/_item.html" with siguiente=request.get_full_path %}{% endfor %}
+      </ul>
+    {% else %}
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-bell fs-1 d-block mb-2" aria-hidden="true"></i>
+        {% if bandeja_vacia %}Tu bandeja está vacía. Aquí te avisaremos cuando haya cambios en la página.{% else %}No hay avisos con ese filtro.{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

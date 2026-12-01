@@ -25,6 +25,7 @@ class AccionAdmin(models.Model):
         RESPONDER_RECLAMO = "responder_reclamo", "Respondió una hoja del Libro de Reclamaciones"
         ELIMINAR_CATEGORIA = "eliminar_categoria", "Eliminó una categoría"
         ELIMINAR_MARCA = "eliminar_marca", "Eliminó una marca"
+        ELIMINAR_NOVEDAD = "eliminar_novedad", "Eliminó una novedad"
 
     fecha = models.DateTimeField("fecha", auto_now_add=True, db_index=True)
     admin = models.ForeignKey(

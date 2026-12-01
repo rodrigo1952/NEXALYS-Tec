@@ -1,0 +1,15 @@
+{% comment %}Aviso abajo con «Deshacer» justo después de quitar algo de la bandeja (5 minutos para arrepentirse).{% endcomment %}
+{% if novedades_deshacer %}
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+  <div class="toast show text-bg-dark border-0" role="status" aria-live="polite" data-autocierre-toast>
+    <div class="d-flex align-items-center gap-2 px-3 py-2">
+      <span>{% if novedades_deshacer.total == 1 %}Se quitó de tu bandeja.{% else %}Se quitaron {{ novedades_deshacer.total }} avisos de tu bandeja.{% endif %}</span>
+      <form method="post" action="{% url 'novedades:deshacer' %}" class="ms-2">
+        {% csrf_token %}<input type="hidden" name="siguiente" value="{{ request.get_full_path }}">
+        <button type="submit" class="btn btn-sm btn-light fw-semibold">Deshacer</button>
+      </form>
+      <button type="button" class="btn-close btn-close-white ms-1" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+    </div>
+  </div>
+</div>
+{% endif %}

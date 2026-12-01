@@ -1,0 +1,57 @@
+{% extends "administracion/_consola.html" %}
+{% load novedades_tags %}
+{% block titulo %}Novedades | Administración | NEXALYS Tec{% endblock %}
+{% block consola %}
+{% comment %}
+Novedades publicadas (dic 2026). «Retirar» la quita de todas las bandejas sin borrarla (se puede volver a
+publicar); «Eliminar» la borra con sus lecturas y queda en el Historial.
+{% endcomment %}
+<div class="consola-cabecera">
+  <div>
+    <p class="consola-cabecera__antetitulo">General</p>
+    <h1 class="h3 mb-0">Novedades</h1>
+  </div>
+  <a href="{% url 'novedades:consola_crear' %}" class="btn btn-primary"><i class="bi bi-send" aria-hidden="true"></i> Publicar novedad</a>
+</div>
+<p class="small text-muted">Lo que publiques aquí aparece en la campanita de cada persona. Los avisos automáticos (favoritos, ofertas vencidas, reclamos) no se publican aquí: los crea la página sola.</p>
+
+<div class="tabla-consola">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Novedad</th><th>Para</th><th>Publicada</th><th>Estado</th><th class="text-end">Vista por</th><th class="text-end">Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for n in novedades %}
+          <tr>
+            <td>
+              <span class="tipo tipo--{{ n.tipo }}">{{ n.get_tipo_display }}</span> <strong>{{ n.titulo }}</strong>
+              <div class="small text-muted">{{ n.texto }}</div>
+              {% if n.destino_nombre %}<div class="small"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> {{ n.destino_nombre }}</div>
+              {% elif n.destino %}<div class="small text-danger"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> Esa sección ya no existe: va sin botón.</div>{% endif %}
+            </td>
+            <td class="text-nowrap">{{ n.get_publico_display }}</td>
+            <td class="text-nowrap small">{{ n.publicada_el|date:"d/m/Y" }}<br><span class="text-muted">{{ n.creada_por|default:"—" }}</span></td>
+            <td>
+              {% if n.retirada %}<span class="estado estado--apagado" title="Retirada el {{ n.retirada_el|date:'d/m/Y' }}">Retirada</span>
+              {% else %}<span class="estado estado--ok">Publicada</span>{% endif %}
+              {% if n.chip_vigente %}<span class="chip-nuevo ms-1"><i class="bi bi-stars" aria-hidden="true"></i> Nuevo</span>{% endif %}
+              {% if n.destacada %}<span class="badge rounded-pill text-bg-light border ms-1" title="Sale en la ventanita «¿Qué hay de nuevo?»">Destacada</span>{% endif %}
+            </td>
+            <td class="text-end text-nowrap">{{ n.leidas }} de {{ n.destinatarios }}</td>
+            <td class="text-end text-nowrap">
+              <a href="{% url 'novedades:consola_editar' n.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+              <form method="post" action="{% url 'novedades:consola_retirar' n.pk %}" class="d-inline">
+                {% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-secondary">{% if n.retirada %}Volver a publicar{% else %}Retirar{% endif %}</button>
+              </form>
+              <a href="{% url 'novedades:consola_eliminar' n.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-5">Todavía no publicaste novedades.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

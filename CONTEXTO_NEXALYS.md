@@ -138,6 +138,20 @@
   texto blanco (si no, el formulario lo rechaza). Selector con vista previa en vivo (`js/color_marca.js`).
 - **Ventas por tienda** (consola): píldoras «Últimos 6 meses» (por defecto) y un año por cada año con ventas
   (enero a diciembre; los meses que aún no llegan salen con «—»). Las ventas viejas nunca se borran.
+- **Novedades** (dic 2026, app `novedades`): campanita junto al usuario (página y consola; en el celular, punto
+  rojo en ☰ y «Novedades» primero en el menú lateral). Tablas: `Novedad` (la publica el admin en Consola →
+  Novedades; UNA fila compartida), `Lectura` (por persona: leída, quitada, chip visto, ventanita vista) y
+  `AvisoPersonal` (automáticos: favorito bajó de precio/volvió a tener stock, ofertas vencidas —máx. 1 al día—,
+  hoja de reclamación nueva; `clave` única evita repetirlos). Tipos: Nuevo, Mejora, Arreglo, Próximo cambio,
+  Retirado (pide «Lleva a…»). «Lleva a…» es una lista fija (`novedades/destinos.py`): el botón se arma con
+  reverse() y solo lo ve quien puede entrar; si una sección se quita del código, la novedad queda sin botón.
+  Chip «Nuevo» (`{% chip_nuevo "clave" %}`): solo si el admin lo activa, máx. 2 a la vez, se quita al entrar
+  (ChipNuevoMiddleware) o a los 14 días. NADA de lo que ya existía lleva chip. Ventanita «¿Qué hay de nuevo?»:
+  solo destacadas, una vez por persona. Cuentas nuevas no heredan novedades anteriores; las de más de 6 meses
+  salen de la bandeja. Quitar/Vaciar con «Deshacer» (5 min, en la sesión); quitar una novedad no la borra para
+  los demás; los avisos personales quitados se borran a la hora y los leídos a los 90 días (limpieza diaria
+  automática). Admin: «Retirar» (se conserva) o «Eliminar definitivamente» (borra lecturas; va al Historial).
+  Las novedades NO se publican solas: Claude deja el texto redactado y el admin lo publica.
 - **Exportación de demo**: nunca exporta contraseñas, clientes, ventas, inventario ni favoritos, y
   reemplaza los correos reales.
 - "Otra" (marca) y "Otros" (categoría) van siempre al final de las listas.

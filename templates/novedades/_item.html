@@ -1,0 +1,16 @@
+{% comment %}
+Un aviso de la bandeja (campanita y página «Novedades»). Variables: i (bandeja.Item), siguiente (a dónde volver).
+El botón pasa por «ir» para marcarlo leído; la × lo quita de la bandeja (con «Deshacer»).
+{% endcomment %}
+{% load novedades_tags %}<li class="aviso{% if i.sin_leer %} sin-leer{% else %} leido{% endif %}" data-origen="{{ i.origen }}">
+  <div class="aviso__icono aviso__icono--{{ i.icono_clase }}" aria-hidden="true"><i class="bi bi-{{ i.icono }}"></i></div>
+  <div class="aviso__cuerpo">
+    <p class="aviso__titulo"><span class="tipo tipo--{{ i.tipo }}">{{ i.etiqueta }}</span> {{ i.titulo }}{% if i.sin_leer %}<span class="visually-hidden"> (sin leer)</span>{% endif %}</p>
+    {% if i.texto %}<p class="aviso__texto">{{ i.texto }}</p>{% endif %}
+    <p class="aviso__pie"><time datetime="{{ i.fecha|date:'c' }}" title="{{ i.fecha|date:'d/m/Y g:i a' }}">{{ i.fecha|hace }}</time>{% if i.boton %} · <a href="{{ i.url_ir }}">{{ i.boton }} <span aria-hidden="true">→</span></a>{% endif %}</p>
+  </div>
+  <form method="post" action="{% url 'novedades:quitar' i.clase i.pk %}" class="aviso__quitar">
+    {% csrf_token %}<input type="hidden" name="siguiente" value="{{ siguiente }}">
+    <button type="submit" class="btn-close" aria-label="Quitar «{{ i.titulo }}» de la bandeja" title="Quitar de la bandeja"></button>
+  </form>
+</li>

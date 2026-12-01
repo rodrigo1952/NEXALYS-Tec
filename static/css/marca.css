@@ -1239,7 +1239,8 @@ a.kpi:hover, a.kpi:focus-visible { transform: translateY(-2px); border-color: va
 .linea-tiempo__punto { display: inline-block; flex-shrink: 0; width: .7rem; height: .7rem; margin-top: .4rem; border-radius: 50%; background: var(--nx-texto-suave); }
 .linea-tiempo__punto--suspender_tienda, .linea-tiempo__punto--desactivar_cuenta, .linea-tiempo__punto--eliminar_cuenta,
 .linea-tiempo__punto--ocultar_producto, .linea-tiempo__punto--eliminacion_auto,
-.linea-tiempo__punto--eliminar_categoria, .linea-tiempo__punto--eliminar_marca { background: #DC3545; }
+.linea-tiempo__punto--eliminar_categoria, .linea-tiempo__punto--eliminar_marca,
+.linea-tiempo__punto--eliminar_novedad { background: #DC3545; }
 .linea-tiempo__punto--reactivar_tienda, .linea-tiempo__punto--reactivar_cuenta, .linea-tiempo__punto--mostrar_producto { background: #198754; }
 .linea-tiempo__punto--restablecer_clave, .linea-tiempo__punto--responder_derecho,
 .linea-tiempo__punto--responder_reclamo { background: var(--nx-acento); }
@@ -2780,3 +2781,92 @@ body.fondo-marca .filtro-rapido--oferta:not(.activo) .contador { background: #FD
 /* Ventana «¿Quitar las ofertas vencidas?» (nov 2026): lista con desplazamiento si son muchas. */
 .lista-vencidas { max-height: 14rem; overflow-y: auto; padding-left: 1.1rem; }
 .lista-vencidas li + li { margin-top: .25rem; }
+
+/* ==========================================================================
+   Novedades (dic 2026): campanita, bandeja, chip «Nuevo», ventanita y consola
+   ========================================================================== */
+body.fondo-marca .campana-cabecera{
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--cel-borde); border-radius: 50%; background: #FFFFFF; color: var(--cel-precio);
+  font-size: 1.25rem; box-shadow: 0 6px 16px rgba(26, 95, 208, .1);
+}
+body.fondo-marca .campana-cabecera:hover, body.fondo-marca .campana-cabecera:focus-visible,
+body.fondo-marca .campana-cabecera[aria-expanded="true"]{ border-color: #9CC5F8; background: #EAF3FF; }
+.campana-cabecera__contador{
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: #C62828; color: #FFFFFF; border: 2px solid #FFFFFF; font-size: .7rem; font-weight: 700; line-height: 16px; text-align: center;
+}
+.insignia-novedades{ background: #C62828; color: #FFFFFF; }
+.chip-nuevo + .badge, .chip-nuevo + .insignia-alerta{ margin-left: .4rem !important; }
+/* Celular: punto rojo en el botón ☰ cuando hay novedades sin leer */
+.navbar-toggler{ position: relative; }
+.punto-novedades{ position: absolute; top: 4px; right: 4px; width: 11px; height: 11px; border-radius: 50%; background: #C62828; border: 2px solid #FFFFFF; }
+
+/* La bandeja (al tocar la campanita) */
+body.fondo-marca .dropdown-menu.bandeja{ width: 400px; max-width: calc(100vw - 1.5rem); padding: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 22px 48px rgba(11, 27, 58, .18); }
+.bandeja__cabecera{ display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 14px 16px 10px; }
+.bandeja__titulo{ font-weight: 700; font-size: 1.05rem; color: var(--nx-oscuro); }
+.bandeja__marcar{ border: 0; background: none; padding: 0; font-size: .8rem; font-weight: 600; color: var(--cel-precio, #1A5FD0); }
+.bandeja__marcar:hover{ text-decoration: underline; }
+.bandeja__marcar--vaciar{ color: #B42318; }
+.bandeja__pestanas{ display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; border-bottom: 1px solid var(--cel-borde-2, #E1ECFA); }
+.bandeja__pestana{ display: inline-block; font-size: .8rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--cel-borde, #DCE8F8);
+  color: #4A5B78; background: #FFFFFF; text-decoration: none; }
+.bandeja__pestana:hover{ border-color: #9CC5F8; color: var(--cel-precio, #1A5FD0); }
+.bandeja__pestana.activa{ background: var(--cel-precio, #1A5FD0); color: #FFFFFF; border-color: var(--cel-precio, #1A5FD0); }
+.bandeja__lista{ list-style: none; margin: 0; padding: 0; max-height: min(60vh, 460px); overflow-y: auto; }
+.bandeja__vacia{ margin: 0; padding: 18px 16px; font-size: .85rem; color: #5D6E88; text-align: center; }
+.bandeja__ver-todas{ display: block; text-align: center; padding: 11px; font-size: .85rem; font-weight: 600; color: var(--cel-precio, #1A5FD0);
+  text-decoration: none; background: #FAFCFF; border-top: 1px solid var(--cel-borde-2, #E1ECFA); }
+.bandeja__ver-todas:hover{ background: #EAF3FF; }
+/* Página «Novedades»: la misma lista, en una tarjeta */
+.bandeja--pagina{ max-height: none; background: #FFFFFF; border: 1px solid var(--cel-borde, #DCE8F8); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 8px 20px rgba(11, 27, 58, .06); }
+
+/* Cada aviso */
+.aviso{ display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--cel-borde-2, #E1ECFA); position: relative; }
+.aviso:last-child{ border-bottom: 0; }
+.aviso.sin-leer{ background: #F5F9FF; }
+.aviso.sin-leer::before{ content: ""; position: absolute; left: 6px; top: 22px; width: 7px; height: 7px; border-radius: 50%; background: var(--cel-azul, #1F7BF2); }
+.aviso__icono{ flex: none; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+.aviso__icono--pagina{ background: #E6F0FF; color: #1460D9; }
+.aviso__icono--alerta{ background: #FFF4DB; color: #8A5800; }
+.aviso__icono--favorito{ background: #FDECEA; color: #C62828; }
+.aviso__cuerpo{ min-width: 0; flex: 1; }
+.aviso__titulo{ margin: 0; font-size: .88rem; font-weight: 600; color: var(--nx-oscuro); line-height: 1.3; }
+.aviso__texto{ margin: 2px 0 0; font-size: .8rem; color: #5D6E88; line-height: 1.35; }
+.aviso__pie{ margin: 6px 0 0; font-size: .75rem; color: #5D6E88; }
+.aviso__pie a{ font-weight: 600; color: var(--cel-precio, #1A5FD0); text-decoration: none; }
+.aviso__pie a:hover{ text-decoration: underline; }
+.aviso.leido .aviso__titulo{ font-weight: 500; color: #4A5B78; }
+.aviso__quitar{ flex: none; align-self: flex-start; }
+.aviso__quitar .btn-close{ width: .55rem; height: .55rem; padding: .35rem; opacity: .35; }
+.aviso:hover .aviso__quitar .btn-close, .aviso__quitar .btn-close:focus-visible{ opacity: .8; }
+
+/* Etiqueta del tipo */
+.tipo{ display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: 2px 7px;
+  border-radius: 6px; margin-right: 2px; vertical-align: 1px; line-height: 1.4; }
+.tipo--nuevo{ background: #E3F6FC; color: #0A6E86; }
+.tipo--mejora{ background: #E6F0FF; color: #1460D9; }
+.tipo--arreglo{ background: #EEF1F5; color: #4A5B78; }
+.tipo--proximo{ background: #FFF4DB; color: #8A5800; }
+.tipo--retirado{ background: #FBEDE4; color: #9A4A1C; }
+.tipo--aviso{ background: #FFF4DB; color: #8A5800; }
+
+/* Chip «Nuevo» junto a una entrada del menú (lo activa una novedad; dura hasta entrar o 14 días) */
+.chip-nuevo{ display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .68rem;
+  font-weight: 700; line-height: 1.5; letter-spacing: .02em; white-space: nowrap; vertical-align: 1px;
+  background: linear-gradient(135deg, #0A7490, #1460D9); color: #FFFFFF; box-shadow: 0 3px 8px rgba(31, 123, 242, .3); }
+.menu-movil__enlace .chip-nuevo{ margin-left: auto; }
+
+/* Ventanita «¿Qué hay de nuevo?» */
+.modal-marca__icono--novedad{ background: linear-gradient(135deg, #19C3E6, #1F7BF2); color: #FFFFFF; font-size: 1.5rem; }
+.ventanita-novedad__antetitulo{ margin: 0 0 .25rem; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #0A6E86; }
+
+/* Consola · Publicar novedad */
+.segmentado{ display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--cel-borde-campo, #CFDDF0); border-radius: 12px; background: #FFFFFF; }
+.segmentado__opcion{ padding: 5px 12px; border-radius: 9px; font-size: .88rem; font-weight: 600; color: #4A5B78; cursor: pointer; white-space: nowrap; }
+.segmentado .btn-check:checked + .segmentado__opcion{ background: #EAF3FF; color: var(--cel-precio, #1A5FD0); box-shadow: inset 0 0 0 1.5px var(--cel-azul, #1F7BF2); }
+.segmentado .btn-check:focus-visible + .segmentado__opcion{ outline: 2px solid var(--cel-azul, #1F7BF2); outline-offset: 1px; }
+.menu-muestra{ display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border: 1px solid var(--cel-borde, #DCE8F8); border-radius: 999px;
+  background: #FFFFFF; font-weight: 600; font-size: .9rem; color: var(--nx-oscuro); }

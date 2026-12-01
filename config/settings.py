@@ -91,6 +91,7 @@ INSTALLED_APPS = [
     'administracion',
     'inventario',
     'reclamos',
+    'novedades',  # campanita de Novedades: avisos de la página y de cada cuenta
 ]
 
 MIDDLEWARE = [
@@ -103,6 +104,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'cuentas.middleware.ClaveTemporalMiddleware',  # obliga a cambiar una clave temporal
     'cuentas.middleware.PrivacidadMiddleware',  # pide aceptar la política de privacidad vigente
+    'novedades.middleware.ChipNuevoMiddleware',  # quita el chip «Nuevo» a quien entra a esa sección
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django.middleware.csp.ContentSecurityPolicyMiddleware',  # cabecera CSP (ver SECURE_CSP)
 ]
@@ -121,6 +123,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'cuentas.context_processors.roles',
                 'favoritos.context_processors.favoritos',
+                'novedades.context_processors.novedades',  # campanita, chip «Nuevo» y ventanita
                 'catalogo.context_processors.categorias_menu',
                 'config.context_processors.sitio',
                 'django.template.context_processors.csp',  # {% csp_nonce_attr %} en los <script> de las plantillas
