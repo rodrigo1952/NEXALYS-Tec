@@ -332,7 +332,7 @@ class ConsolaTests(BaseNovedades):
     def test_formulario_con_vista_previa_y_lista_de_secciones(self):
         respuesta = self.client.get(reverse("novedades:consola_crear"))
         self.assertContains(respuesta, "data-vista-novedad")
-        self.assertContains(respuesta, '<optgroup label="Para tiendas">')
+        self.assertContains(respuesta, '<optgroup label="Para tiendas" data-para="tiendas">')
         self.assertContains(respuesta, "js/novedad_form.js")
         self.assertContains(respuesta, 'id="botones-por-defecto"')
 
@@ -378,3 +378,20 @@ class ConsolaTests(BaseNovedades):
         novedad = publicar(destino="seccion-que-se-quito")
         self.assertEqual((novedad.url_destino, novedad.boton), ("", ""))
         self.assertEqual(bandeja.items(self.cliente)[0].boton, "")
+
+
+class LlevaASegunPublicoTests(BaseNovedades):
+    """«Lleva a…» se ajusta a «¿A quién?» en el navegador; el formulario guarda los datos para eso."""
+
+    def test_cada_seccion_dice_para_quien_es(self):
+        self.client.force_login(self.admin)
+        respuesta = self.client.get(reverse("novedades:consola_crear"))
+        self.assertContains(respuesta, '<optgroup label="Para clientes" data-para="clientes">')
+        self.assertContains(respuesta, 'value="qr" data-menu="Mi código QR" data-para="tiendas"')
+        self.assertContains(respuesta, "data-aviso-destino")
+
+    def test_lleva_a_usa_la_lista_con_el_diseno_de_la_pagina(self):
+        self.client.force_login(self.admin)
+        respuesta = self.client.get(reverse("novedades:consola_crear"))
+        self.assertContains(respuesta, 'data-lista-elegante data-grupo-sueltas="Sin botón">')
+        self.assertContains(respuesta, "js/lista_elegante.js")

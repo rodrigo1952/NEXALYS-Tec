@@ -145,6 +145,10 @@
   hoja de reclamación nueva; `clave` única evita repetirlos). Tipos: Nuevo, Mejora, Arreglo, Próximo cambio,
   Retirado (pide «Lleva a…»). «Lleva a…» es una lista fija (`novedades/destinos.py`): el botón se arma con
   reverse() y solo lo ve quien puede entrar; si una sección se quita del código, la novedad queda sin botón.
+  En el formulario, «Lleva a…» se ajusta a «¿A quién?» (Solo clientes oculta las de tiendas y al revés; si lo
+  elegido ya no sirve, vuelve a «Ninguna» con aviso; con «Todos» avisa si el botón lo verá solo una parte).
+  «Lleva a…» usa la lista con el diseño de la página (`js/lista_elegante.js`, `<select data-lista-elegante>`):
+  solo en computadora; en el celular, la lista del teléfono. El select real sigue (oculto) y es el que se envía.
   Chip «Nuevo» (`{% chip_nuevo "clave" %}`): solo si el admin lo activa, máx. 2 a la vez, se quita al entrar
   (ChipNuevoMiddleware) o a los 14 días. NADA de lo que ya existía lleva chip. Ventanita «¿Qué hay de nuevo?»:
   solo destacadas, una vez por persona. Cuentas nuevas no heredan novedades anteriores; las de más de 6 meses

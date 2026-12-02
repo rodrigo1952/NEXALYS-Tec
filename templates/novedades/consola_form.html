@@ -5,6 +5,8 @@
 {% comment %}
 Publicar o editar una novedad (dic 2026). «Lleva a…» es una lista fija (novedades/destinos.py): el botón
 se arma solo y solo lo ve quien puede entrar a esa sección. A la derecha, vista previa en vivo (js/novedad_form.js).
+«Lleva a…» se ajusta a «¿A quién?»: con «Solo clientes» se ocultan las secciones de tiendas (y al revés);
+con «Todos» se ven todas, con un aviso si el botón solo lo verá una parte.
 {% endcomment %}
 <a href="{% url 'novedades:consola_lista' %}" class="btn-volver"><span class="flecha" aria-hidden="true">&larr;</span>Volver</a>
 <div class="row g-4 mt-1">
@@ -45,16 +47,17 @@ se arma solo y solo lo ve quien puede entrar a esa sección. A la derecha, vista
         <div class="row g-3 mb-1">
           <div class="col-md-6">
             <label class="form-label" for="id_destino">Lleva a…</label>
-            <select name="destino" id="id_destino" class="form-select{% if form.destino.errors %} is-invalid{% endif %}">
+            <select name="destino" id="id_destino" class="form-select{% if form.destino.errors %} is-invalid{% endif %}" data-lista-elegante data-grupo-sueltas="Sin botón">
               <option value="" data-menu="">— Ninguna (sin botón) —</option>
-              {% for titulo, opciones in grupos_destino %}
-                <optgroup label="{{ titulo }}">
-                  {% for clave, d in opciones %}<option value="{{ clave }}" data-menu="{{ d.nombre }}"{% if form.destino.value == clave %} selected{% endif %}>{{ d.nombre }}</option>{% endfor %}
+              {% for para, titulo, opciones in grupos_destino %}
+                <optgroup label="{{ titulo }}" data-para="{{ para }}">
+                  {% for clave, d in opciones %}<option value="{{ clave }}" data-menu="{{ d.nombre }}" data-para="{{ para }}"{% if form.destino.value == clave %} selected{% endif %}>{{ d.nombre }}</option>{% endfor %}
                 </optgroup>
               {% endfor %}
             </select>
             {% for e in form.destino.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
-            <div class="form-text">Solo ve el botón quien puede entrar a esa sección.</div>
+            <div class="form-text" data-ayuda-destino>Solo ve el botón quien puede entrar a esa sección.</div>
+            <div class="aviso-destino d-none" data-aviso-destino role="status" aria-live="polite"></div>
           </div>
           <div class="col-md-6">
             <label class="form-label" for="{{ form.texto_boton.id_for_label }}">Texto del botón</label>
@@ -107,4 +110,4 @@ se arma solo y solo lo ve quien puede entrar a esa sección. A la derecha, vista
 </div>
 {{ botones_por_defecto|json_script:"botones-por-defecto" }}
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/novedad_form.js' %}"></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/novedad_form.js' %}"></script><script src="{% static 'js/lista_elegante.js' %}"></script>{% endblock %}

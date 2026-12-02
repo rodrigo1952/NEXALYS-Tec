@@ -51,7 +51,7 @@ def _formulario(request, novedad=None):
         messages.success(request, "Novedad publicada: ya aparece en las campanitas." if nueva else "Cambios guardados.")
         return redirect("novedades:consola_lista")
     grupos = [
-        (titulo, [(clave, d) for clave, d in destinos.DESTINOS.items() if d.para == para])
+        (para, titulo, [(clave, d) for clave, d in destinos.DESTINOS.items() if d.para == para])
         for para, titulo in destinos.GRUPOS
     ]
     return render(request, "novedades/consola_form.html", {

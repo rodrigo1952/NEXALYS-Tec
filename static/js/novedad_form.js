@@ -44,6 +44,48 @@
     document.querySelector("[data-v-ventanita]").classList.toggle("d-none", !valor("destacada"));
   }
 
+  // «Lleva a…» se ajusta a «¿A quién?»: con «Solo clientes» se ocultan las secciones de tiendas (y al revés).
+  // Si lo elegido ya no sirve para ese público, vuelve a «Ninguna» y se avisa.
+  var NOMBRE_GRUPO = { tiendas: "tiendas", clientes: "clientes" };
+  var destinoSelect = form.querySelector("[name=destino]");
+  var avisoDestino = form.querySelector("[data-aviso-destino]");
+  var avisoQuitado = "";
+
+  function permitido(para, publico) {
+    return publico === "todos" || para === "todos" || para === publico;
+  }
+
+  function ajustarDestinos(alCambiarPublico) {
+    var publico = valor("publico") || "todos";
+    destinoSelect.querySelectorAll("optgroup[data-para]").forEach(function (grupo) {
+      var visible = permitido(grupo.dataset.para, publico);
+      grupo.hidden = !visible;
+      grupo.disabled = !visible;
+    });
+    var elegida = destinoSelect.options[destinoSelect.selectedIndex];
+    if (alCambiarPublico === true && elegida && elegida.value && !permitido(elegida.dataset.para, publico)) {
+      avisoQuitado = "Quitamos «" + elegida.textContent + "» porque es solo para " + NOMBRE_GRUPO[elegida.dataset.para] + ".";
+      destinoSelect.value = "";
+    } else if (alCambiarPublico) {
+      avisoQuitado = "";
+    }
+    elegida = destinoSelect.options[destinoSelect.selectedIndex];
+    var texto = avisoQuitado;
+    if (!texto && publico === "todos" && elegida && elegida.value && elegida.dataset.para !== "todos") {
+      var otros = elegida.dataset.para === "tiendas" ? "los clientes" : "las tiendas";
+      texto = "Solo " + (elegida.dataset.para === "tiendas" ? "las tiendas" : "los clientes") +
+        " verán el botón; " + otros + " leerán la novedad sin botón.";
+    }
+    avisoDestino.textContent = texto;
+    avisoDestino.classList.toggle("d-none", !texto);
+  }
+
+  form.querySelectorAll("[name=publico]").forEach(function (radio) {
+    radio.addEventListener("change", function () { ajustarDestinos(true); actualizar(); });
+  });
+  destinoSelect.addEventListener("change", function () { ajustarDestinos("destino"); });
+  ajustarDestinos(false);
+
   form.querySelectorAll("[data-contar]").forEach(function (campo) {
     contar(campo);
     campo.addEventListener("input", function () { contar(campo); });
