@@ -7,7 +7,7 @@ from django.db.models import F
 
 from catalogo.models import Producto
 from catalogo.templatetags.formato import soles
-from cuentas.estilos import EstiloBootstrapMixin
+from cuentas.estilos import CampoSoles, Contador, EstiloBootstrapMixin
 
 from .models import Ingreso, Movimiento, Proveedor, Venta
 
@@ -118,10 +118,10 @@ class VentaForm(EstiloBootstrapMixin, forms.ModelForm):
 class LineaVentaForm(EstiloBootstrapMixin, forms.Form):
     producto = ProductoVentaField(queryset=Producto.objects.none(), required=False, widget=SelectProducto,
                                   empty_label="Elige un producto")
-    cantidad = forms.IntegerField(min_value=1, required=False, widget=forms.NumberInput(attrs={"min": "1"}))
+    cantidad = forms.IntegerField(min_value=1, required=False, widget=Contador(attrs={"min": "1"}))
     precio = forms.DecimalField(
         min_value=Decimal("0"), max_digits=10, decimal_places=2, required=False,
-        widget=forms.NumberInput(attrs={"step": "0.01", "min": "0", "placeholder": "Precio actual"}),
+        widget=CampoSoles(attrs={"step": "0.01", "min": "0", "placeholder": "Precio actual"}),
         help_text="Vacío = precio publicado. Cámbialo si hiciste un descuento.",
     )
 
@@ -200,10 +200,10 @@ class IngresoForm(EstiloBootstrapMixin, forms.ModelForm):
 class LineaIngresoForm(EstiloBootstrapMixin, forms.Form):
     producto = ProductoIngresoField(queryset=Producto.objects.none(), required=False, widget=SelectProducto,
                                     empty_label="Elige un producto")
-    cantidad = forms.IntegerField(min_value=1, required=False, widget=forms.NumberInput(attrs={"min": "1"}))
+    cantidad = forms.IntegerField(min_value=1, required=False, widget=Contador(attrs={"min": "1"}))
     costo = forms.DecimalField(
         min_value=Decimal("0"), max_digits=10, decimal_places=2, required=False,
-        widget=forms.NumberInput(attrs={"step": "0.01", "min": "0", "placeholder": "Costo unitario"}),
+        widget=CampoSoles(attrs={"step": "0.01", "min": "0", "placeholder": "Costo unitario"}),
     )
     # Opcional: si el costo subió (o bajó), la tienda puede cambiar aquí mismo el precio de venta.
     precio_venta = forms.DecimalField(
@@ -267,7 +267,7 @@ class AjusteForm(EstiloBootstrapMixin, forms.Form):
     producto = ProductoIngresoField(queryset=Producto.objects.none(), widget=SelectProducto,
                                     empty_label="Elige un producto")
     motivo = forms.ChoiceField(label="Motivo", choices=[("", "Elige el motivo")] + OPCIONES)
-    cantidad = forms.IntegerField(label="Cantidad", min_value=1, widget=forms.NumberInput(attrs={"min": "1"}))
+    cantidad = forms.IntegerField(label="Cantidad", min_value=1, widget=Contador(attrs={"min": "1"}))
     nota = forms.CharField(
         label="Detalle", max_length=200, required=False,
         widget=forms.TextInput(attrs={"placeholder": "Ej.: Pantalla rota al desempacar"}),

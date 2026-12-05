@@ -2,9 +2,10 @@ import re
 
 from django import forms
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.html import format_html
 
-from cuentas.estilos import EstiloBootstrapMixin
+from cuentas.estilos import CampoSoles, EstiloBootstrapMixin
 from tiendas.models import Tienda
 
 from .models import Reclamo
@@ -31,7 +32,9 @@ class ReclamoForm(EstiloBootstrapMixin, forms.ModelForm):
         widgets = {
             "tipo": forms.RadioSelect,
             "bien": forms.RadioSelect,
-            "fecha_compra": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            # Calendario de NEXALYS en computadora (static/js/calendario.js); en el celular, el del teléfono.
+            "fecha_compra": forms.DateInput(attrs={"type": "date", "data-calendario": "compra"}, format="%Y-%m-%d"),
+            "monto": CampoSoles(attrs={"min": "0"}),
             "detalle": forms.Textarea(attrs={"rows": 5}),
             "pedido": forms.Textarea(attrs={"rows": 3}),
         }
@@ -47,6 +50,8 @@ class ReclamoForm(EstiloBootstrapMixin, forms.ModelForm):
             (str(t.pk), f"Tienda: {t.nombre}") for t in tiendas
         ]
         self.fields["dirigido_a"].widget.attrs["class"] = "form-select"
+        # La compra ya pasó: el calendario no deja elegir días futuros.
+        self.fields["fecha_compra"].widget.attrs["max"] = timezone.localdate().isoformat()
         if tienda_inicial is not None:
             self.fields["dirigido_a"].initial = str(tienda_inicial.pk)
         for nombre in ("tipo", "bien"):

@@ -15,13 +15,13 @@
     <label for="usuarios-q" class="visually-hidden">Buscar</label>
     <input id="usuarios-q" type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por usuario, nombre o correo">
   </div>
-  <select name="rol" class="form-select" aria-label="Rol">
+  <select name="rol" class="form-select" aria-label="Rol" data-lista-elegante>
     <option value="">Todos los roles</option>
     <option value="cliente"{% if rol == "cliente" %} selected{% endif %}>Clientes</option>
     <option value="tienda"{% if rol == "tienda" %} selected{% endif %}>Tiendas</option>
     <option value="administrador"{% if rol == "administrador" %} selected{% endif %}>Administradores</option>
   </select>
-  <select name="estado" class="form-select" aria-label="Estado">
+  <select name="estado" class="form-select" aria-label="Estado" data-lista-elegante>
     <option value="">Activas e inactivas</option>
     <option value="activo"{% if estado == "activo" %} selected{% endif %}>Activas</option>
     <option value="inactivo"{% if estado == "inactivo" %} selected{% endif %}>Desactivadas</option>

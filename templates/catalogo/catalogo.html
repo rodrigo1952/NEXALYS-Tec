@@ -62,13 +62,15 @@
             <div class="row g-2">
               <div class="col-6">
                 <label class="form-label small mb-1" for="precio-min">Desde (S/)</label>
-                <input type="number" class="form-control form-control-sm" name="precio_min" id="precio-min" min="0" step="0.01"
-                       value="{% if precio_min is not None %}{{ precio_min|stringformat:'s' }}{% endif %}" placeholder="{{ precio.minimo }}" data-precio-desde>
+                <div class="input-group input-group-sm campo-soles"><span class="input-group-text" aria-hidden="true">S/</span>
+                <input type="number" class="form-control form-control-sm" name="precio_min" id="precio-min" min="0" step="0.01" inputmode="decimal"
+                       value="{% if precio_min is not None %}{{ precio_min|stringformat:'s' }}{% endif %}" placeholder="{{ precio.minimo }}" data-precio-desde></div>
               </div>
               <div class="col-6">
                 <label class="form-label small mb-1" for="precio-max">Hasta (S/)</label>
-                <input type="number" class="form-control form-control-sm" name="precio_max" id="precio-max" min="0" step="0.01"
-                       value="{% if precio_max is not None %}{{ precio_max|stringformat:'s' }}{% endif %}" placeholder="{{ precio.maximo }}" data-precio-hasta>
+                <div class="input-group input-group-sm campo-soles"><span class="input-group-text" aria-hidden="true">S/</span>
+                <input type="number" class="form-control form-control-sm" name="precio_max" id="precio-max" min="0" step="0.01" inputmode="decimal"
+                       value="{% if precio_max is not None %}{{ precio_max|stringformat:'s' }}{% endif %}" placeholder="{{ precio.maximo }}" data-precio-hasta></div>
               </div>
             </div>
             {% for e in form.precio_min.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}

@@ -1,0 +1,7 @@
+{# Número con botones − / + (cuentas/estilos.py, Contador; los botones funcionan con static/js/numeros.js). #}
+{# Los botones no reciben el Tab (el campo se escribe o se cambia con las flechas del teclado). #}
+<div class="contador-num" data-contador>
+  <button type="button" class="contador-num__boton" data-contador-paso="-1" tabindex="-1" aria-label="Restar uno"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+  {% include "django/forms/widgets/input.html" %}
+  <button type="button" class="contador-num__boton" data-contador-paso="1" tabindex="-1" aria-label="Sumar uno"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+</div>

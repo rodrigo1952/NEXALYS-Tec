@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from cuentas.estilos import EstiloBootstrapMixin
+from cuentas.estilos import CampoSoles, Contador, EstiloBootstrapMixin
 from inventario.models import FichaInventario
 from tiendas.models import Tienda
 
@@ -95,13 +95,13 @@ class ProductoForm(EstiloBootstrapMixin, forms.ModelForm):
     # No es un campo de Producto: se guarda en la ficha. Se edita aquí o en la ficha; es el mismo dato.
     precio_compra = forms.DecimalField(
         label="Precio de compra (S/)", required=False, min_value=Decimal("0"), max_digits=10, decimal_places=2,
-        widget=forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+        widget=CampoSoles(attrs={"step": "0.01", "min": "0"}),
         help_text="Opcional. Solo tú lo ves; sirve para calcular tu ganancia.",
     )
     # Stock mínimo: también es de la ficha de inventario (el mismo dato, editable aquí o en la ficha).
     stock_minimo = forms.IntegerField(
         label="Stock mínimo", required=False, min_value=0,
-        widget=forms.NumberInput(attrs={"min": "0", "placeholder": "0"}),
+        widget=Contador(attrs={"min": "0", "placeholder": "0"}),
         help_text="Te avisamos cuando el stock llegue a este número. 0 = sin aviso.",
     )
 
@@ -131,10 +131,11 @@ class ProductoForm(EstiloBootstrapMixin, forms.ModelForm):
         }
         widgets = {
             "descripcion": forms.Textarea(attrs={"rows": 4}),
-            "precio": forms.NumberInput(attrs={"step": "0.01", "min": str(PRECIO_MINIMO)}),
-            "precio_oferta": forms.NumberInput(attrs={"step": "0.01", "min": str(PRECIO_MINIMO)}),
-            "oferta_hasta": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
-            "stock": forms.NumberInput(attrs={"min": "0"}),
+            "precio": CampoSoles(attrs={"step": "0.01", "min": str(PRECIO_MINIMO)}),
+            "precio_oferta": CampoSoles(attrs={"step": "0.01", "min": str(PRECIO_MINIMO)}),
+            # Calendario de NEXALYS en computadora (static/js/calendario.js); en el celular, el del teléfono.
+            "oferta_hasta": forms.DateInput(attrs={"type": "date", "data-calendario": "oferta"}, format="%Y-%m-%d"),
+            "stock": Contador(attrs={"min": "0"}),
         }
 
     def __init__(self, *args, tienda, **kwargs):
@@ -149,6 +150,8 @@ class ProductoForm(EstiloBootstrapMixin, forms.ModelForm):
         self.fields["marca"].queryset = _otros_al_final(Marca.objects.filter(
             Q(activa=True) | Q(pk=self.instance.marca_id)
         ))
+        # La oferta no puede terminar en un día que ya pasó (el calendario los muestra en gris).
+        self.fields["oferta_hasta"].widget.attrs["min"] = timezone.localdate().isoformat()
         self.fields["categoria"].empty_label = "Selecciona una categoría"
         self.fields["marca"].empty_label = "Selecciona una marca"
         # Lista con buscador (static/js/lista_buscable.js): se escribe el nombre o la inicial.

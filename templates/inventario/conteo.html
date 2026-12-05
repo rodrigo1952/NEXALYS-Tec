@@ -34,8 +34,13 @@
             <td>
               <input type="hidden" name="visto_{{ f.producto.pk }}" value="{{ f.producto.stock }}">
               <label class="visually-hidden" for="contado-{{ f.producto.pk }}">Contado de {{ f.producto.nombre }}</label>
-              <input id="contado-{{ f.producto.pk }}" type="number" min="0" step="1" inputmode="numeric" name="contado_{{ f.producto.pk }}"
-                     value="{{ f.escrito }}" data-sistema="{{ f.producto.stock }}" class="form-control form-control-sm{% if f.error %} is-invalid{% endif %}">
+              {# Botones − / + (static/js/numeros.js); se puede escribir igual. #}
+              <div class="contador-num contador-num--sm{% if f.error %} is-invalid{% endif %}" data-contador>
+                <button type="button" class="contador-num__boton" data-contador-paso="-1" tabindex="-1" aria-label="Restar uno"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                <input id="contado-{{ f.producto.pk }}" type="number" min="0" step="1" inputmode="numeric" name="contado_{{ f.producto.pk }}"
+                       value="{{ f.escrito }}" data-sistema="{{ f.producto.stock }}" class="form-control form-control-sm{% if f.error %} is-invalid{% endif %}">
+                <button type="button" class="contador-num__boton" data-contador-paso="1" tabindex="-1" aria-label="Sumar uno"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+              </div>
               {% if f.error %}<div class="invalid-feedback">{{ f.error }}</div>{% endif %}
             </td>
             <td class="text-end fw-semibold diferencia">—</td>

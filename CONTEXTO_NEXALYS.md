@@ -149,6 +149,20 @@
   elegido ya no sirve, vuelve a «Ninguna» con aviso; con «Todos» avisa si el botón lo verá solo una parte).
   «Lleva a…» usa la lista con el diseño de la página (`js/lista_elegante.js`, `<select data-lista-elegante>`):
   solo en computadora; en el celular, la lista del teléfono. El select real sigue (oculto) y es el que se envía.
+- **Controles con el diseño de NEXALYS** (dic 2026; los tres scripts se cargan en `base.html` para todas las páginas):
+  - Listas: `<select data-lista-elegante>` (`js/lista_elegante.js`): «Lleva a…» y los 7 filtros de la consola
+    (Historial, Tiendas, Productos ×3, Usuarios ×2). Con **más de 8 opciones** trae buscador (sin tildes ni
+    mayúsculas, «Sin resultados»). Sin `<label>`, usa el `aria-label` del select.
+  - Fechas: `<input type="date" data-calendario="oferta|compra|desde|hasta">` (`js/calendario.js`), solo en
+    computadora; en el celular, el calendario del teléfono. Oferta: sin días pasados (`min` = hoy) y atajos «En 1
+    semana», «Fin de mes», «Sin fecha límite». Compra (Libro de Reclamaciones): sin días futuros (`max` = hoy) y
+    «Hoy», «Ayer», «Borrar». Resumen: `data-calendario-par` une Desde y Hasta, pinta el rango y trae periodos
+    rápidos que llenan los dos y muestran el resumen. El input real sigue (oculto) y es el que se envía.
+  - Números: sin las flechas del navegador (marca.css). Precios, costos y monto del reclamo con «S/» delante
+    (`cuentas/estilos.py`, `CampoSoles`); stock, stock mínimo, cantidades y conteo con botones − / + (`Contador` y
+    `js/numeros.js`; respetan min/max, avisan con input/change). Plantillas en `cuentas/templates/widgets/`.
+  - Django Admin: `templates/admin/base_site.html` + `static/css/admin_nexalys.css`: logo, colores de la página,
+    «← Volver a la consola» y siempre en modo claro. Solo cambia el aspecto. Pruebas: `cuentas/test_controles_nexalys.py`.
   Chip «Nuevo» (`{% chip_nuevo "clave" %}`): solo si el admin lo activa, máx. 2 a la vez, se quita al entrar
   (ChipNuevoMiddleware) o a los 14 días. NADA de lo que ya existía lleva chip. Ventanita «¿Qué hay de nuevo?»:
   solo destacadas, una vez por persona. Cuentas nuevas no heredan novedades anteriores; las de más de 6 meses

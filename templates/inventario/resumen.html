@@ -14,9 +14,9 @@
     </ul>
     <form method="get" class="d-flex flex-wrap align-items-center gap-2 small">
       <label for="desde">Desde</label>
-      <input id="desde" type="date" name="desde" value="{{ rango.desde|date:'Y-m-d' }}" class="form-control form-control-sm" style="width:auto">
+      <input id="desde" type="date" name="desde" value="{{ rango.desde|date:'Y-m-d' }}" class="form-control form-control-sm" style="width:auto" max="{% now 'Y-m-d' %}" data-calendario="desde" data-calendario-par="hasta">
       <label for="hasta">hasta</label>
-      <input id="hasta" type="date" name="hasta" value="{{ rango.hasta|date:'Y-m-d' }}" class="form-control form-control-sm" style="width:auto">
+      <input id="hasta" type="date" name="hasta" value="{{ rango.hasta|date:'Y-m-d' }}" class="form-control form-control-sm" style="width:auto" max="{% now 'Y-m-d' %}" data-calendario="hasta" data-calendario-par="desde">
       <button type="submit" class="btn btn-sm btn-outline-secondary">Ver</button>
     </form>
   </div>

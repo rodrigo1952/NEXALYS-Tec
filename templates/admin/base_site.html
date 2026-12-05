@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+{% comment %}
+Django Admin con los colores de NEXALYS (dic 2026): logo, colores (static/css/admin_nexalys.css) y el enlace
+«Volver a la consola». Solo cambia el aspecto: todo funciona igual. Siempre en modo claro (sin el botón de tema).
+{% endcomment %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Django Admin | NEXALYS Tec{% endblock %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'vendor/fuentes/fuentes.css' %}">
+<link rel="stylesheet" href="{% static 'css/admin_nexalys.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="admin-nx__marca" aria-label="NEXALYS Tec, inicio del Django Admin">{% include "_logo.html" with caja=True tamano=40 %}</a>
+  <span class="admin-nx__etiqueta">Django Admin · técnico</span>
+</div>
+{% endblock %}
+
+{% block userlinks %}
+  <a href="{% url 'panel_admin' %}" class="admin-nx__volver">&larr; Volver a la consola</a> /
+  {% if user.is_active and user.is_staff %}
+    {% url 'django-admindocs-docroot' as docsroot %}
+    {% if docsroot %}<a href="{{ docsroot }}">{% translate 'Documentation' %}</a> /{% endif %}
+  {% endif %}
+  {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a> /{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit">{% translate 'Log out' %}</button>
+  </form>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

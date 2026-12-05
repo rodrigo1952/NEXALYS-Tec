@@ -16,7 +16,7 @@
     <label for="tiendas-q" class="visually-hidden">Buscar</label>
     <input id="tiendas-q" type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre, usuario, correo o WhatsApp">
   </div>
-  <select name="estado" class="form-select" aria-label="Estado">
+  <select name="estado" class="form-select" aria-label="Estado" data-lista-elegante>
     <option value="">Todos los estados</option>
     {% for valor, nombre in estados %}<option value="{{ valor }}"{% if valor == estado %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
   </select>

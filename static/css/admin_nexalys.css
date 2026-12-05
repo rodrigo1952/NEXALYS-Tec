@@ -1,0 +1,90 @@
+/*
+ * Django Admin con los colores de NEXALYS Tec (dic 2026). Lo carga templates/admin/base_site.html.
+ * Solo cambia colores, letras y la cabecera; todo funciona igual que el Admin normal.
+ * Siempre en modo claro: base_site.html quita el modo oscuro y su botón.
+ * Contraste: los textos sobre fondo de color tienen 4.5:1 o más (azul #1460D9 con blanco: 5.6:1).
+ */
+html[data-theme="light"], :root{
+  --primary: #1460D9;
+  --secondary: #0B1B3A;
+  --accent: #19C3E6;
+  --primary-fg: #FFFFFF;
+
+  --body-fg: #2B3D5C;
+  --body-bg: #FFFFFF;
+  --body-quiet-color: #5D6E88;
+  --body-medium-color: #46566D;
+  --body-loud-color: #0B1B3A;
+
+  --header-color: #46566D;
+  --header-branding-color: #0B1B3A;
+  --header-bg: #FFFFFF;
+  --header-link-color: #1460D9;
+
+  --breadcrumbs-fg: #46566D;
+  --breadcrumbs-link-fg: #1460D9;
+  --breadcrumbs-bg: #EAF3FF;
+
+  --link-fg: #1460D9;
+  --link-hover-color: #0B3E99;
+  --link-selected-fg: #0B1B3A;
+
+  --hairline-color: #E1ECFA;
+  --border-color: #CFDDF0;
+
+  --darkened-bg: #F6FAFF;
+  --selected-bg: #EAF3FF;
+  --selected-row: #EAF3FF;
+
+  --button-fg: #FFFFFF;
+  --button-bg: #1460D9;
+  --button-hover-bg: #0F52BD;
+  --default-button-bg: #0B1B3A;
+  --default-button-hover-bg: #1460D9;
+  --close-button-bg: #5D6E88;
+  --close-button-hover-bg: #2B3D5C;
+
+  --object-tools-fg: #FFFFFF;
+  --object-tools-bg: #5D6E88;
+  --object-tools-hover-bg: #1460D9;
+
+  --font-family-primary: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Cabecera blanca con el logo, como la consola. */
+#header{ padding: 12px 40px; background: #FFFFFF; border-bottom: 1px solid #DCE8F8; box-shadow: 0 6px 16px rgba(26, 95, 208, .06); }
+#site-name{ display: flex; align-items: center; gap: .9rem; margin: 0; }
+#site-name a.admin-nx__marca{ display: inline-flex; text-decoration: none; }
+.logo-marca{ display: inline-flex; align-items: center; gap: .65rem; }
+.logo-marca svg{ flex-shrink: 0; border-radius: 12px; box-shadow: 0 6px 14px rgba(20, 96, 217, .25); }
+.logo-marca__texto{ font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em;
+  line-height: 1; white-space: nowrap; color: #0B1B3A; }
+.logo-marca__tec{ color: #1F7BF2; }
+.admin-nx__etiqueta{ display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px; font-size: .72rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #1A5FD0; background: #EAF2FE; border: 1px solid #CFE1FB; }
+#user-tools{ color: #46566D; font-size: .75rem; }
+#user-tools a, #logout-form button{ color: #1460D9; font-weight: 600; border-bottom: 0; text-decoration: none; }
+#user-tools a:hover, #logout-form button:hover{ color: #0B3E99; text-decoration: underline; }
+#user-tools a.admin-nx__volver{ padding: .3rem .75rem; border-radius: 999px; color: #FFFFFF; background: #1460D9; }
+#user-tools a.admin-nx__volver:hover{ background: #0F52BD; color: #FFFFFF; text-decoration: none; }
+.theme-toggle{ display: none; }
+
+/* Migas, títulos de cada grupo y botones. */
+div.breadcrumbs, .breadcrumbs{ padding: 10px 40px; }
+div.breadcrumbs a, .breadcrumbs a{ font-weight: 600; }
+/* Tarjetas redondeadas solo en el inicio (en los formularios se dejan como están, para no tapar nada). */
+.dashboard .module, .app-list .module{ border: 1px solid #DCE8F8; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 20px rgba(11, 27, 58, .05); }
+.module h2, .module caption, .inline-group h2{ background: linear-gradient(135deg, #0B1B3A, #1460D9); color: #FFFFFF;
+  font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.module h2 a, .module caption a, .inline-group h2 a, .module caption a.section:link, .module caption a.section:visited,
+#content-main .module caption a.section{ color: #FFFFFF; text-decoration: none; }
+#content-main .module caption a.section:hover, #content-main .module caption a.section:focus{ text-decoration: underline; }
+#content h1{ color: #0B1B3A; font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; }
+.button, input[type=submit], input[type=button], .submit-row input, a.button{ border-radius: 10px; }
+#changelist-filter{ border-radius: 16px; }
+#changelist-filter h2{ background: #EAF3FF; color: #0B1B3A; }
+@media (max-width: 767px){
+  #header{ padding: 10px 16px; }
+  div.breadcrumbs, .breadcrumbs{ padding: 10px 16px; }
+}

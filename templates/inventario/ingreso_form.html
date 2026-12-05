@@ -46,7 +46,7 @@
             <p class="ganancia-linea__texto mb-0" aria-live="polite"></p>
             <div class="ganancia-linea__precio">
               <label class="form-label small mb-1" for="{{ f.precio_venta.id_for_label }}">Nuevo precio de venta (opcional)</label>
-              <div class="input-group input-group-sm"><span class="input-group-text">S/</span>{{ f.precio_venta }}</div>
+              <div class="input-group input-group-sm campo-soles"><span class="input-group-text" aria-hidden="true">S/</span>{{ f.precio_venta }}</div>
               {% for e in f.precio_venta.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
             </div>
           </div>

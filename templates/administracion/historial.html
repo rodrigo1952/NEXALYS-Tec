@@ -16,7 +16,7 @@
     <input id="historial-q" type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por tienda, cuenta, motivo o administrador">
   </div>
   <label for="historial-tipo" class="visually-hidden">Acción</label>
-  <select id="historial-tipo" name="tipo" class="form-select">
+  <select id="historial-tipo" name="tipo" class="form-select" data-lista-elegante>
     <option value="">Todas las acciones</option>
     {% for valor, nombre in tipos %}<option value="{{ valor }}"{% if valor == tipo %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
   </select>
