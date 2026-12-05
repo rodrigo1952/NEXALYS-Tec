@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load miniaturas whatsapp %}
+{% load miniaturas static whatsapp %}
 {% block titulo %}{{ tienda.nombre }} | NEXALYS Tec{% endblock %}
 {% block descripcion %}{{ tienda.nombre }}: tienda de tecnología en Quillabamba. {{ tienda.direccion }}. Mira sus productos y su horario.{% endblock %}
 {% block vista_previa %}
@@ -53,11 +53,12 @@
   {# ---------- Horario del local ---------- #}
   <section class="perfil-tienda__horario" aria-labelledby="titulo-horario-local">
     <h2 class="h6 mb-3" id="titulo-horario-local"><i class="bi bi-clock" aria-hidden="true"></i> Horario del local</h2>
-    {% if tienda.tiene_horario %}
-      {% include "tiendas/_estado_local.html" with estado=tienda.estado_atencion %}
+    {# Reloj de hoy (dic 2026, tiendas/reloj.py); se actualiza solo cada minuto (js/reloj_horario.js). #}
+    {% include "tiendas/_reloj_horario.html" %}
+    {% if reloj %}
       {% include "tiendas/_horario_agrupado.html" %}
-    {% else %}
-      <p class="small text-muted mb-0">Esta tienda aún no publicó su horario. Escríbele por WhatsApp para saber cuándo atiende su local.</p>
+      <p class="nota-whatsapp-local"><i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <span>Puedes ver sus productos y escribirle por WhatsApp <strong>a cualquier hora</strong>. Si le escribes fuera de su horario, quizá te responda cuando vuelva a abrir.</span></p>
     {% endif %}
   </section>
 </div>
@@ -72,4 +73,4 @@
 </div>
 {% endblock %}
 
-{% block scripts %}{% if tienda.tiene_ubicacion %}{% include "_leaflet.html" %}{% endif %}{% endblock %}
+{% block scripts %}{% if tienda.tiene_ubicacion %}{% include "_leaflet.html" %}{% endif %}{% if reloj %}<script src="{% static 'js/reloj_horario.js' %}"></script>{% endif %}{% endblock %}

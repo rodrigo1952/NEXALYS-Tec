@@ -54,21 +54,23 @@ class PerfilPublicoTests(TestCase):
         ])
 
     def test_aviso_de_local_cerrado_explica_que_la_pagina_sigue(self):
+        # Dic 2026: el perfil usa el reloj del horario (tiendas/reloj.py) en lugar del aviso de texto.
         with self.en(25, 10):  # domingo: cerrado
             respuesta = self.client.get(self.url)
-        self.assertContains(respuesta, "El local (tienda física) está")
-        self.assertContains(respuesta, "<strong>CERRADO</strong> ahora.", html=False)
+        self.assertContains(respuesta, "reloj-horario--cerrado")
+        self.assertContains(respuesta, "Hoy no abre")
         self.assertContains(respuesta, "Abre mañana a las 8:00 a. m.")
-        self.assertContains(respuesta, "puedes ver sus productos y escribirle por WhatsApp <strong>a cualquier hora</strong>")
+        self.assertContains(respuesta, "Puedes ver sus productos y escribirle por WhatsApp <strong>a cualquier hora</strong>")
         self.assertContains(respuesta, "Lunes a sábado")
         self.assertContains(respuesta, '<span class="horario-agrupado__hoy">Hoy</span>')
 
     def test_aviso_de_local_abierto(self):
         with self.en(19, 10):
             respuesta = self.client.get(self.url)
-        self.assertContains(respuesta, "<strong>ABIERTO</strong> ahora.", html=False)
+        self.assertContains(respuesta, "reloj-horario--abierto")
+        self.assertContains(respuesta, "Abierto ahora")
         self.assertContains(respuesta, "Cierra a las 9:00 p. m.")
-        self.assertNotContains(respuesta, "a cualquier hora")
+        self.assertContains(respuesta, "11 h")  # cuenta regresiva en el centro del reloj
 
     def test_el_detalle_del_producto_usa_el_mismo_aviso(self):
         producto = Producto.objects.create(

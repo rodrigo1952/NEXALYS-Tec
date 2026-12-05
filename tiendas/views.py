@@ -9,7 +9,8 @@ from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET, require_POST
 
 from catalogo.models import Producto
 from cuentas import codigos, limites
@@ -22,6 +23,7 @@ from .decorators import tienda_requerida
 from .etiquetas import especialidades_por_tienda, etiquetas
 from .forms import HORAS_SUGERIDAS, EditarTiendaForm, LogoForm, RegistroTiendaForm, horario_formset
 from .models import CENTRO_QUILLABAMBA, Tienda
+from .reloj import reloj_del_dia
 from .verificacion import enviar_bienvenida, enviar_correo_verificacion, horas_validez, leer_token
 
 logger = logging.getLogger(__name__)
@@ -254,7 +256,16 @@ def perfil(request, pk):
         "tienda": tienda,
         "productos": productos,
         "etiquetas": etiquetas(tienda, especialidades),  # lema, servicios y especialidades (tiendas/etiquetas.py)
+        "reloj": reloj_del_dia(tienda),  # reloj del horario del local (tiendas/reloj.py)
     })
+
+
+@require_GET
+@never_cache
+def horario_reloj(request, pk):
+    """Solo el reloj del horario (dic 2026): static/js/reloj_horario.js lo pide cada minuto."""
+    tienda = get_object_or_404(Tienda.objects.prefetch_related("horarios"), pk=pk, estado=Tienda.Estado.ACTIVA)
+    return render(request, "tiendas/_reloj_horario.html", {"tienda": tienda, "reloj": reloj_del_dia(tienda)})
 
 
 @con_mapa

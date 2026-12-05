@@ -170,6 +170,15 @@
   los demás; los avisos personales quitados se borran a la hora y los leídos a los 90 días (limpieza diaria
   automática). Admin: «Retirar» (se conserva) o «Eliminar definitivamente» (borra lecturas; va al Historial).
   Las novedades NO se publican solas: Claude deja el texto redactado y el admin lo publica.
+- **Horario del local en el perfil** (dic 2026, opción A mejorada): reloj de 24 h con el **mediodía arriba**
+  (`tiendas/reloj.py` → `reloj_del_dia()`, plantilla `tiendas/_reloj_horario.html`). Turno de ahora/próximo en azul,
+  el otro en celeste, refrigerio en ámbar, marcas con las horas de la tienda, punto «Ahora» y cuenta regresiva en el
+  centro. Estados: abierto, pronto (≤ 30 min para cerrar, chip «Cierra pronto»), refrigerio, cerrado (abre más
+  tarde / ya cerró / «Hoy no abre»); si abre en más de 24 h, el centro muestra el día y la hora. Sin horario:
+  «Aún no publicó su horario». `js/reloj_horario.js` pide `tiendas:horario_reloj` cada minuto (sin caché) y
+  reemplaza el reloj. En el celular: reloj chico al lado del estado y la cuenta en texto. Siempre debe coincidir
+  con `Tienda.estado_atencion()` (prueba que recorre la semana). Texto de WhatsApp: «quizá te responda cuando vuelva
+  a abrir» (nunca prometer que responde en su horario). Pruebas: `tiendas/test_reloj_horario.py`.
 - **Exportación de demo**: nunca exporta contraseñas, clientes, ventas, inventario ni favoritos, y
   reemplaza los correos reales.
 - "Otra" (marca) y "Otros" (categoría) van siempre al final de las listas.

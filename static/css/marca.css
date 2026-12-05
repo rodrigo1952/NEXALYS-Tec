@@ -2963,3 +2963,75 @@ body.fondo-marca .campo-soles .input-group-text{ border-top-left-radius: 13px; b
 .contador-num--sm .contador-num__boton{ width: 30px; font-size: .85rem; }
 [data-linea] .contador-num__boton{ width: 32px; }
 @media (max-width: 767.98px){ [data-linea] .contador-num__boton{ width: 28px; } [data-linea] .campo-soles .input-group-text{ padding-inline: .5rem; } [data-linea] .campo-soles .form-control{ padding-inline: .5rem; } }
+/* Reloj del horario del local (dic 2026, tiendas/reloj.py y _reloj_horario.html): 24 horas con el mediodía arriba,
+   turnos en azul, refrigerio en ámbar, punto «Ahora» y la cuenta regresiva en el centro. En el celular el reloj
+   es chico y va al lado del estado (sin marcas ni números; la cuenta pasa al texto). */
+.reloj-horario{ display: flex; flex-direction: column; gap: 12px; margin-bottom: 1rem; }
+.reloj-horario__fila{ display: flex; align-items: center; gap: 18px; }
+.reloj-horario__anillo{ width: 224px; height: 224px; flex: none; margin: -12px -6px -12px -14px; overflow: visible; }
+.reloj-horario__pista{ fill: none; stroke: #E3EAF4; stroke-width: 16; }
+.reloj-horario__arco{ fill: none; stroke-width: 16; }
+.reloj-horario__arco--on{ stroke: #1F7BF2; }
+.reloj-horario__arco--otro{ stroke: #8CC4FA; }
+.reloj-horario__arco--refrigerio{ stroke: #E8A317; }
+.reloj-horario__marcas line{ stroke: #9AAAC2; stroke-width: 2; stroke-linecap: round; }
+.reloj-horario__marcas text{ font: 700 11px "Inter", system-ui, sans-serif; fill: #1E2F4D; }
+.reloj-horario__icono{ fill: none; stroke: #9AAAC2; stroke-width: 1.6; stroke-linecap: round; }
+.reloj-horario__halo{ fill: #19C3E6; opacity: .35; }
+.reloj-horario__ahora{ fill: #0B1B3A; stroke: #FFFFFF; stroke-width: 2; }
+.reloj-horario__numero{ font: 700 21px "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.01em; }
+.reloj-horario__numero--largo{ font-size: 17px; }
+.reloj-horario__sub{ font: 500 12.5px "Inter", system-ui, sans-serif; fill: #4A5B76; }
+.reloj-horario--abierto .reloj-horario__numero{ fill: #13703C; }
+.reloj-horario--abierto .reloj-horario__estado{ color: #13703C; }
+.reloj-horario--pronto .reloj-horario__numero, .reloj-horario--refrigerio .reloj-horario__numero{ fill: #8A4B00; }
+.reloj-horario--pronto .reloj-horario__estado, .reloj-horario--refrigerio .reloj-horario__estado{ color: #8A4B00; }
+.reloj-horario--cerrado .reloj-horario__numero{ fill: #B42318; }
+.reloj-horario--cerrado .reloj-horario__estado{ color: #B42318; }
+.reloj-horario__info{ display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.reloj-horario__info p{ margin: 0; }
+.reloj-horario__estado{ font: 700 1.3rem/1.2 "Space Grotesk", "Inter", system-ui, sans-serif; }
+.reloj-horario__detalle{ font-size: .92rem; color: #1E2F4D; }
+.reloj-horario__cuenta-movil{ display: none; font-size: .88rem; color: #4A5B76; }
+.reloj-horario__vivo{ display: flex; align-items: center; gap: 6px; font-size: .78rem; color: #4A5B76; }
+.reloj-horario__vivo i{ width: 8px; height: 8px; flex: none; border-radius: 50%; background: #12994C; box-shadow: 0 0 0 3px #CDF5DC; }
+.reloj-horario__chip{ align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: .15rem .6rem; border-radius: 999px;
+  background: #FEF3C7; color: #7A3E00; font-size: .8rem; font-weight: 700; }
+.reloj-horario__hoy{ display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.reloj-horario__hoy-titulo{ font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A5B76; }
+.reloj-horario__tramo{ display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 11px; border-radius: 12px;
+  background: #F4F8FE; border: 1px solid #E1ECFA; font-size: .86rem; }
+.reloj-horario__tramo span{ font-size: .8rem; color: #4A5B76; }
+.reloj-horario__tramo b{ font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.reloj-horario__tramo--on{ background: #EAF2FE; border-color: #9CC5F8; box-shadow: inset 3px 0 0 #1F7BF2; }
+.reloj-horario__tramo--on b{ color: #1460D9; }
+.reloj-horario__tramo--pasado{ opacity: .55; }
+.reloj-horario__leyenda{ display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: .78rem; color: #4A5B76; }
+.reloj-horario__leyenda i{ display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 4px; vertical-align: -1px; }
+.reloj-horario__l-on{ background: #1F7BF2; }
+.reloj-horario__l-otro{ background: #8CC4FA; }
+.reloj-horario__l-refrigerio{ background: #E8A317; }
+.reloj-horario__l-cerrado{ background: #E3EAF4; }
+.reloj-horario__leyenda .reloj-horario__l-ahora{ border-radius: 50%; background: #0B1B3A; box-shadow: 0 0 0 3px #BFEFFA; }
+.reloj-horario-vacio{ display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #F4F8FE; border: 1px dashed #C9D8EE; }
+.reloj-horario-vacio svg{ width: 44px; height: 44px; flex: none; fill: none; stroke: #9AAAC2; stroke-width: 2.5; stroke-linecap: round; }
+.reloj-horario-vacio circle{ stroke-dasharray: 5 4; }
+.reloj-horario-vacio p{ margin: 0; }
+.reloj-horario-vacio__titulo{ font-weight: 700; color: var(--nx-oscuro, #0B1B3A); }
+.reloj-horario-vacio__texto{ font-size: .88rem; color: #4A5B76; }
+.nota-whatsapp-local{ display: flex; align-items: flex-start; gap: 10px; margin: 1rem 0 0; padding: 12px 14px; border-radius: 14px;
+  background: #F1F7FF; border: 1px solid #DCE8F8; font-size: .86rem; color: #2B3D5C; }
+.nota-whatsapp-local .bi{ font-size: 1rem; color: #12994C; }
+@media (min-width: 992px) and (max-width: 1199.98px){ .reloj-horario__anillo{ width: 196px; height: 196px; } }
+@media (max-width: 575.98px){
+  /* Reloj a la izquierda del estado; los turnos de hoy pasan abajo, a todo el ancho. */
+  .reloj-horario__fila{ display: grid; grid-template-columns: 114px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: start; }
+  .reloj-horario__info{ display: contents; }
+  .reloj-horario__info > *{ grid-column: 2; }
+  .reloj-horario__info > .reloj-horario__hoy{ grid-column: 1 / -1; }
+  .reloj-horario__chip{ justify-self: start; }
+  .reloj-horario__anillo{ grid-row: 1 / span 4; grid-column: 1; width: 132px; height: 132px; margin: -10px -6px -10px -12px; overflow: hidden; }
+  .reloj-horario__marcas, .reloj-horario__numero, .reloj-horario__sub{ display: none; }
+  .reloj-horario__estado{ font-size: 1.12rem; }
+  .reloj-horario__cuenta-movil{ display: block; }
+}

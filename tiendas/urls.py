@@ -16,4 +16,5 @@ urlpatterns = [
     path("panel/qr.<str:formato>", views.qr_descargar, name="qr_descargar"),
     path("cercanas/", views.cercanas, name="cercanas"),
     path("<int:pk>/", views.perfil, name="perfil"),
+    path("<int:pk>/horario/", views.horario_reloj, name="horario_reloj"),
 ]

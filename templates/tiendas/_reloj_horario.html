@@ -1,0 +1,57 @@
+{% comment %}
+Reloj del horario del local (dic 2026, tiendas/reloj.py): 24 horas con el mediodía arriba, turnos en azul,
+refrigerio en ámbar, punto «Ahora» y la cuenta regresiva en el centro. Hora de Perú.
+static/js/reloj_horario.js lo vuelve a pedir cada minuto (tiendas:horario_reloj) y lo reemplaza entero.
+Uso: {% include "tiendas/_reloj_horario.html" %} con «tienda» y «reloj» (reloj_del_dia) en el contexto.
+{% endcomment %}
+{% if reloj %}
+<div class="reloj-horario reloj-horario--{{ reloj.estado }}" data-reloj-horario="{% url 'tiendas:horario_reloj' tienda.pk %}">
+  <div class="reloj-horario__fila">
+    <svg class="reloj-horario__anillo" viewBox="0 0 220 220" role="img" aria-label="Horario de hoy en un reloj de 24 horas. Ahora son las {{ reloj.hora }}. {{ reloj.titulo }}. {{ reloj.detalle }}.">
+      <circle cx="{{ reloj.centro }}" cy="{{ reloj.centro }}" r="{{ reloj.radio }}" class="reloj-horario__pista"/>
+      {% if reloj.refrigerio %}<path d="{{ reloj.refrigerio }}" class="reloj-horario__arco reloj-horario__arco--refrigerio"/>{% endif %}
+      {% for arco in reloj.arcos %}<path d="{{ arco.d }}" class="reloj-horario__arco reloj-horario__arco--{{ arco.clase }}"/>{% endfor %}
+      <g class="reloj-horario__marcas">
+        {% for marca in reloj.marcas %}<line x1="{{ marca.linea.x1 }}" y1="{{ marca.linea.y1 }}" x2="{{ marca.linea.x2 }}" y2="{{ marca.linea.y2 }}"/><text x="{{ marca.x }}" y="{{ marca.y }}" text-anchor="{{ marca.ancla }}">{{ marca.texto }}</text>{% endfor %}
+      </g>
+      {# Sol arriba (mediodía) y luna abajo (medianoche), para ubicarse. #}
+      <g class="reloj-horario__icono" transform="translate(110 62)"><circle r="4"/><path d="M0-8.5v2.5M0 6v2.5M-8.5 0h2.5M6 0h2.5M-6 -6l1.8 1.8M4.2 4.2L6 6M-6 6l1.8-1.8M4.2-4.2L6-6"/></g>
+      <path class="reloj-horario__icono" transform="translate(104 152)" d="M8 1.5a5.5 5.5 0 1 0 4.5 8.6A4.5 4.5 0 0 1 8 1.5z"/>
+      <circle cx="{{ reloj.ahora.x }}" cy="{{ reloj.ahora.y }}" r="9" class="reloj-horario__halo"/>
+      <circle cx="{{ reloj.ahora.x }}" cy="{{ reloj.ahora.y }}" r="5.5" class="reloj-horario__ahora"/>
+      <text x="110" y="112" text-anchor="middle" class="reloj-horario__numero{% if reloj.numero_largo %} reloj-horario__numero--largo{% endif %}">{{ reloj.numero }}</text>
+      {% for linea in reloj.sub_lineas %}<text x="110" y="{% if forloop.first %}128{% else %}143{% endif %}" text-anchor="middle" class="reloj-horario__sub">{{ linea }}</text>{% endfor %}
+    </svg>
+    <div class="reloj-horario__info">
+      {% if reloj.estado == "pronto" %}<span class="reloj-horario__chip"><i class="bi bi-clock-history" aria-hidden="true"></i> Cierra pronto</span>{% endif %}
+      <p class="reloj-horario__estado">{{ reloj.titulo }}</p>
+      <p class="reloj-horario__detalle">{{ reloj.detalle }}</p>
+      {% if reloj.cuenta_movil %}<p class="reloj-horario__cuenta-movil">{{ reloj.cuenta_movil }}</p>{% endif %}
+      <p class="reloj-horario__vivo"><i aria-hidden="true"></i>Se actualiza solo · hora de Perú</p>
+      {% if reloj.tramos_hoy %}
+        <div class="reloj-horario__hoy">
+          <p class="reloj-horario__hoy-titulo">Hoy {{ reloj.dia|lower }}</p>
+          {% for tramo in reloj.tramos_hoy %}
+            <div class="reloj-horario__tramo{% if tramo.on %} reloj-horario__tramo--on{% endif %}{% if tramo.pasado %} reloj-horario__tramo--pasado{% endif %}"><span>{{ tramo.nombre }}</span><b>{{ tramo.texto }}</b></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <p class="reloj-horario__leyenda">
+    {% if reloj.hay_turno_marcado %}<span><i class="reloj-horario__l-on"></i>{{ reloj.turno_leyenda }}</span>{% endif %}
+    {% if reloj.arcos and reloj.hay_otro_turno or reloj.arcos and not reloj.hay_turno_marcado %}<span><i class="reloj-horario__l-otro"></i>{% if reloj.hay_turno_marcado %}Otro turno{% else %}Horario de hoy{% endif %}</span>{% endif %}
+    {% if reloj.refrigerio %}<span><i class="reloj-horario__l-refrigerio"></i>Refrigerio</span>{% endif %}
+    <span><i class="reloj-horario__l-cerrado"></i>Cerrado</span>
+    <span><i class="reloj-horario__l-ahora"></i>Ahora</span>
+  </p>
+</div>
+{% else %}
+<div class="reloj-horario-vacio">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 15v9l6 4"/></svg>
+  <div>
+    <p class="reloj-horario-vacio__titulo">Aún no publicó su horario</p>
+    <p class="reloj-horario-vacio__texto">Escríbele por WhatsApp para saber cuándo atiende su local.</p>
+  </div>
+</div>
+{% endif %}
