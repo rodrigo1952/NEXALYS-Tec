@@ -12,6 +12,10 @@
 - Repositorio (público): https://github.com/rodrigo1952/NEXALYS-Tec.git — rama `main`.
 - Estado: funciona en local (aún no publicada). Plan: promocionarla de tienda en tienda y luego
   publicarla (hosting para Django + dominio .pe).
+- **Último punto de control (6 dic 2026)**: commit `de26f04` en `main` (horario del local), subido a GitHub;
+  **1032 pruebas, OK** en la PC del usuario. Correo de la página: cuenta nueva `nexalys.tec.oficial@gmail.com`
+  (la anterior, `nexalys.tec@gmail.com`, fue suspendida por Google: no se puede reutilizar). Probado con
+  `python manage.py probar_correo`: se envía bien (los primeros llegaron a Spam, ver Pendientes).
 
 ## 2. Tecnología
 
@@ -203,8 +207,14 @@
 - Respetar los finales de línea de cada archivo (algunos son CRLF).
 - Al escribir de vuelta, usar la fecha de modificación esperada (expectedMtimeMs) para no pisar
   cambios suyos.
-- Claude corre las pruebas de Django y revisa las pantallas (Playwright) en su propio entorno antes de
-  entregar; aun así, el usuario las vuelve a correr en su PC (`python manage.py test`) y manda capturas.
+- Claude revisa las pantallas (Playwright) en su propio entorno antes de entregar. **Ojo**: en algunos chats el
+  entorno de Claude no tiene Django ni internet (no se puede instalar). Entonces Claude prueba la lógica con una
+  imitación mínima de Django y las pantallas con una copia del HTML; las pruebas reales las corre el usuario en
+  su PC (`python manage.py test`) y manda capturas. Decirle siempre qué se probó y qué no.
+- **Claves**: nunca escribir ni mostrar la `SECRET_KEY` ni otras claves activas; Claude no abre ni edita el
+  `.env` (los cambios los hace el usuario). Si el usuario quiere mostrar su `.env`, pedirle que tape con `***`
+  la `SECRET_KEY` y las claves que sigan activas.
+- Al usuario le gusta ver **imágenes de vista previa** (con «antes / después») antes de implementar un diseño.
 - Claude no puede borrar archivos en su PC; si algo sobra, le indica cuál borrar.
 - El entorno de Claude no llega a los CDN ni a OpenStreetMap: para revisar pantallas con Playwright usa
   simuladores (stub) de Chart.js y de Leaflet; los mapas reales los revisa el usuario en su PC.
@@ -504,11 +514,25 @@
   la imagen (ClipboardItem) y abre WhatsApp Web (o la app) para pegarla con Ctrl+V, Facebook abre el sharer con el
   enlace y deja la imagen copiada, Instagram descarga y abre instagram.com; «Más» = menú del sistema con la imagen
   o, si no se puede, la ventana de `_compartir.html` (acepta `etiqueta`, `icono` y `red`).
-- Cada cambio va con sus pruebas (`test_*.py` en cada app). Última cuenta conocida: **868 pruebas, OK** (antes del
-  diseño celeste; sus pruebas están en `cuentas/test_celeste.py`, que reemplazó a `cuentas/test_carbon_oro.py`).
-  Tras la fase 1: 878 pruebas, todas bien salvo una prueba nueva (ya corregida).
+- Cada cambio va con sus pruebas (`test_*.py` en cada app). Última cuenta conocida: **1032 pruebas, OK**
+  (5 dic 2026, tras el horario del local). Las del diseño celeste están en `cuentas/test_celeste.py`.
+- **Ojo con los nombres de clases CSS**: antes de crear una clase nueva, buscar en `marca.css` que no exista.
+  Pasó con `.contador` (ya era el número de las píldoras de Mis productos): el control − / + usa `.contador-num`.
 
 ## 7. Pendientes e ideas
+
+- **Correo (6 dic 2026)**: los primeros correos de la cuenta nueva cayeron en Spam (cuenta recién creada, correo
+  automático con diseño). Para el usuario: «No es spam», agregarla a Contactos y filtro «No enviar nunca a Spam».
+  Idea ofrecida y **sin decidir**: poner «Si no lo ves, revisa tu carpeta Spam» junto al código de verificación.
+  Al publicar, lo más confiable es un dominio propio con un servicio de correo para páginas (SPF, DKIM y DMARC).
+- **`.env` del usuario**: le faltan `PRIVACIDAD_TITULAR`, `PRIVACIDAD_DOCUMENTO`, `PRIVACIDAD_DIRECCION`,
+  `PRIVACIDAD_BANCO_DATOS` y `PRIVACIDAD_SERVIDOR` (la consola lo avisa en «Tareas pendientes»); se le sugirió
+  `CORREO_ADMIN` (su correo personal) y `PRIVACIDAD_CORREO` (la cuenta nueva). Con el túnel de Cloudflare,
+  `SITIO_URL` debe ser el enlace del túnel. Al publicar, cambiar `DJANGO_ADMIN_URL` (se mostró en un chat).
+- **Auditoría de diseño (dic 2026)**: se hicieron los puntos 2 (listas de la consola), 3 (calendario),
+  4 (números) y 7 (Django Admin). Los puntos 1, 5 y 6 de esa tabla no se eligieron: quedan como ideas.
+- **Novedades**: el administrador publica las novedades desde la consola. Se podrían anunciar los cambios
+  recientes (reloj del horario, calendario, botones − / +) si el usuario quiere.
 
 - Publicar la página: hosting para Django (cotizado PythonAnywhere, plan Developer) y dominio .pe.
   Al publicar: **https obligatorio** (sin él no funciona «Usar mi ubicación»), `.env` de producción
@@ -536,3 +560,5 @@
 - Plan de pruebas (F-IV-09) y plan de backup (F-IV-10).
 - Valorización de costos del desarrollo (`Costos_Desarrollo_NEXALYS_Tec.docx`).
 - Guía para abrir el proyecto en cada PC (`Guia_Abrir_NEXALYS.docx`).
+- Propuestas del horario del local (diseño en Claude, opciones A a D): https://claude.ai/artifact/9cD7ySa4rMPC6WNPYef651
+  — se eligió e implementó la **opción A mejorada** (dic 2026).
